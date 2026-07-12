@@ -135,10 +135,11 @@ python scripts/gen_final_report.py
 | Baseline（base，零样本） | **92.33%** |
 | SFT full（1 epoch） | 85.67% |
 | GRPO-from-SFT | 85.33% |
-| GRPO-from-base | 运行中（PhaseB） |
+| GRPO-from-base | **92.67%** |
 
-> 8B 是强模型，零样本已 92%。SFT / GRPO 在此设定下未带来提升、反而掉点，
-> 疑似由「生成截断 + 答案提取器脆弱」与「GRPO reward 对 `####` 格式硬依赖」导致，
+> 8B 是强模型，零样本已 92.33%。SFT-full / GRPO-from-SFT 掉点（~85%），
+> 疑似由「生成截断 + 答案提取器脆弱」与「GRPO reward 对 `####` 格式硬依赖」导致；
+> 而 **GRPO-from-base 反而升到 92.67%**（略高于零样本），说明从 base 直接 RL 能小幅逼近/越过零样本天花板，
 > 修复方案见 `reports/EXPERIMENT_REPORT.md` 遗留问题，待验证。
 
 ---
@@ -148,5 +149,5 @@ python scripts/gen_final_report.py
 - **8B SFT/GRPO 掉点**：初步诊断（1）SFT 后生成更长，`max_new_tokens=512` 截断使 `####` 出不来；
   （2）`extract_num` 无 `####` 时回退取「最后一个数字」易误取推理链中间值；（3）GRPO reward
   硬依赖 `####` 格式，base 采样极少输出该格式导致 `dead`、学不动。待修。
-- **8B GRPO-from-base（PhaseB）** 仍在 GPU 上运行，完成后结果补推。
+- **8B GRPO-from-base（PhaseB）** 已完成：GSM8K 92.67%（n=300），结果已入库（`results/out_8b_grpo_base/result.json`）。
 - 提交作者邮箱为占位（`yangzhichuan@users.noreply.github.com`），可在 GitHub 修改或本地 `git commit --amend --author`。

@@ -400,3 +400,43 @@ RuntimeError: Key and Value must have the same sequence length
 [grpo] step 118/150 mean_reward=0.000 loss=0.0000 dead=4/4
 [grpo] step 119/150 mean_reward=0.000 loss=0.0000 dead=4/4
 [grpo] step 120/150 mean_reward=-0.125 loss=0.0000 dead=3/4
+[grpo] step 121/150 mean_reward=-0.750 loss=0.0000 dead=3/4
+[grpo] step 122/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 123/150 mean_reward=-0.500 loss=0.0000 dead=4/4
+[grpo] step 124/150 mean_reward=-0.500 loss=0.0000 dead=4/4
+[grpo] step 125/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 126/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 127/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 128/150 mean_reward=-0.125 loss=0.0000 dead=3/4
+[grpo] step 129/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 130/150 mean_reward=-0.750 loss=0.0000 dead=2/4
+[grpo] step 131/150 mean_reward=-0.375 loss=0.0000 dead=3/4
+[grpo] step 132/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 133/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 134/150 mean_reward=-0.375 loss=0.0000 dead=2/4
+[grpo] step 135/150 mean_reward=-0.125 loss=0.0000 dead=3/4
+[grpo] step 136/150 mean_reward=-0.500 loss=0.0000 dead=4/4
+[grpo] step 137/150 mean_reward=-0.500 loss=0.0000 dead=4/4
+[grpo] step 138/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 139/150 mean_reward=-0.375 loss=0.0000 dead=3/4
+[grpo] step 140/150 mean_reward=-0.125 loss=0.0000 dead=3/4
+[grpo] step 141/150 mean_reward=-0.500 loss=0.0000 dead=4/4
+[grpo] step 142/150 mean_reward=-0.375 loss=0.0000 dead=2/4
+[grpo] step 143/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 144/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 145/150 mean_reward=-0.250 loss=0.0000 dead=3/4
+[grpo] step 146/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 147/150 mean_reward=-0.250 loss=0.0000 dead=3/4
+[grpo] step 148/150 mean_reward=-0.375 loss=0.0000 dead=3/4
+[grpo] step 149/150 mean_reward=-0.250 loss=0.0000 dead=3/4
+[grpo] training peak GPU memory = 43.97 GB  (G=4, batch=4, rollouts/step=16)
+[grpo] peak GPU memory = 43.97 GB  (G=4, batch=4)
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[grpo-eval] 50 done, running acc=0.920
+[grpo-eval] 100 done, running acc=0.910
+[grpo-eval] 150 done, running acc=0.920
+[grpo-eval] 200 done, running acc=0.920
+[grpo-eval] 250 done, running acc=0.924
+[grpo-eval] 300 done, running acc=0.927
+[grpo] gsm8k test exact=0.9267 (n=300)
+run_8b_grpo_redo.sh: 行 31: s: 未找到命令
