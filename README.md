@@ -1,0 +1,152 @@
+# Qwen GSM8K 数学推理实验（SFT / GRPO）
+
+探究 **SFT 的 loss 模式** 与 **GRPO（RL）的 group-size** 对大语言模型数学推理能力的影响，
+覆盖 **Qwen2.5-0.5B**（小模型、能力受限）与 **Qwen3-VL-8B-Instruct**（强模型、零样本已很强）两个尺度。
+
+核心结论：**能力来自 SFT（模仿推理过程），而非 RL（采样规模）**——
+GRPO 无论起点（base / SFT）和 group-size（G=4/10/20）都突破不了 SFT 设定的能力天花板。
+
+---
+
+## 目录结构
+
+```
+qwen_math_exp/
+├── README.md                 # 本文件
+├── .gitignore                # 排除模型权重(.safetensors/.bin)与数据集(parquet)
+├── scripts/                  # 全部实验脚本（训练 / 运行 / 报告生成）
+│   ├── train_qwen_gsm8k.py   #   GSM8K 三种 SFT loss 模式 + baseline
+│   ├── train_qwen_grpo.py    #   GRPO（verifiable reward + group advantage + KL）
+│   ├── train_qwen_loss_compare.py
+│   ├── run_8b_pipeline.sh    #   8B 串行流水线（SFT → GRPO-from-SFT → GRPO-from-base）
+│   ├── run_8b_grpo_redo.sh   #   8B GRPO 两阶段重跑（已修复 eval 崩溃）
+│   ├── diag_prompt.py        #   诊断：SFT 训练/eval prompt 格式一致性
+│   ├── test_eval_fix.py      #   eval 修复验证
+│   ├── gen_final_report.py   #   生成 EXPERIMENT_REPORT 与全部图表
+│   ├── gen_report_gsm8k.py / gen_report_groupsize.py / gen_report_qwen.py
+│   └── gen_html_compare.py / gen_html_compare2.py
+├── reports/                  # 实验报告与图表（均在此目录）
+│   ├── EXPERIMENT_REPORT.md  #   主报告（0.5B 全套结论）
+│   ├── report_gsm8k.md       #   GSM8K 专题
+│   ├── report_grpo_groupsize.md  # GRPO group-size 消融
+│   ├── report_qwen_vs_minimind.md
+│   ├── *.png                 #   全部结果图（主图 / 负优化 / 显存 / 天花板 …）
+│   └── qwen_loss_modes_compare.html
+├── logs/                     # 各次运行的日志
+└── out_*/                    # 各实验输出（仅 result.json / loss_log.json 入库，模型权重被 gitignore）
+```
+
+> 模型权重（`out_*/model/`、`Qwen2.5-0.5B/`、`*.safetensors`、`*.bin`）与数据集（`gsm8k/`、`Qwen3-VL-8B-Instruct/`）
+> 体积大，**不入库**，见下方「环境与数据」。
+
+---
+
+## 环境与依赖
+
+```bash
+# Python 3.10+, PyTorch 2.x (CUDA), transformers, pandas, matplotlib, numpy
+pip install torch transformers pandas matplotlib numpy
+```
+
+数据集与基座模型需自行准备（不随仓库分发）：
+
+| 资源 | 来源 | 说明 |
+|---|---|---|
+| GSM8K | `openai/gsm8k`（parquet） | 放入 `gsm8k/`，含 `train` / `test` |
+| Qwen2.5-0.5B | HuggingFace `Qwen/Qwen2.5-0.5B` | 0.5B 实验基座，路径 `Qwen2.5-0.5B/` |
+| Qwen3-VL-8B-Instruct | HuggingFace `Qwen/Qwen3-VL-8B-Instruct` | 8B 实验基座，路径 `../Qwen3-VL-8B-Instruct/` |
+
+---
+
+## 使用方法
+
+所有脚本从仓库根目录运行（脚本内部用相对路径读取 `out_*/` 与写入 `logs/`）。
+
+### 1. 0.5B SFT（三种 loss 模式）
+
+```bash
+python scripts/train_qwen_gsm8k.py \
+  --loss_mode full \            # answer_only | full | full_plus_answer
+  --model_path Qwen2.5-0.5B \
+  --out out_gsm8k_full --device cuda:0 --batch_size 4 --lr 1e-5 \
+  --epochs 1 --gen_eval 512 --eval_samples 300 --grad_ckpt
+```
+
+### 2. 0.5B GRPO
+
+```bash
+python scripts/train_qwen_grpo.py \
+  --init_model out_gsm8k_full/model \   # 或 ../Qwen2.5-0.5B 从 base 起步
+  --G 4 --batch 4 --n_prompts 600 --gen 384 \
+  --lr 1e-6 --beta 0.04 --inner 2 --chunk 8 \
+  --no_ref --grad_ckpt --out out_gsm8k_grpo --device cuda:0
+```
+
+### 3. 8B 串行流水线（SFT → GRPO-from-SFT → GRPO-from-base）
+
+```bash
+bash scripts/run_8b_pipeline.sh     # 默认 CUDA_VISIBLE_DEVICES=2
+# 或两阶段重跑：
+bash scripts/run_8b_grpo_redo.sh    # 默认 GPU7
+```
+
+### 4. 重新生成报告与图表
+
+```bash
+python scripts/gen_final_report.py
+```
+
+---
+
+## 实验结果
+
+### 0.5B（Qwen2.5-0.5B，详细见 `reports/EXPERIMENT_REPORT.md`）
+
+**SFT loss 模式 × 任务难度**（exact-match，test n=300/600）：
+
+| 方案 | 四则运算(易) | GSM8K(难) |
+|---|:---:|:---:|
+| baseline | 0% | 22.0% |
+| answer_only | 99.67% | **4.33%** |
+| full | 100% | **34.0%** |
+| full_plus_answer | 100% | 33.67% |
+
+**全方法 GSM8K 对比**：
+
+| 方案 | 起点 | GSM8K |
+|---|---|:---:|
+| baseline | base | 22.0% |
+| SFT full | base | **34.0%** |
+| GRPO (base) | base(22%) | 22.67% |
+| GRPO (SFT) | SFT-full(34%) | 34.33% |
+
+**GRPO group-size**（准确率几乎不变，显存近线性增长）：
+
+| G | GRPO from base | GRPO from SFT | 峰值显存 |
+|---|:---:|:---:|:---:|
+| 4 | 22.67% | 34.33% | ~16–20 GB |
+| 10 | 23.00% | 31.67% | ~42 GB |
+| 20 | 24.00% | 33.00% | ~65 GB |
+
+### 8B（Qwen3-VL-8B-Instruct，GSM8K n=300）
+
+| 方法 | GSM8K 准确率 |
+|---|:---:|
+| Baseline（base，零样本） | **92.33%** |
+| SFT full（1 epoch） | 85.67% |
+| GRPO-from-SFT | 85.33% |
+| GRPO-from-base | 运行中（PhaseB） |
+
+> 8B 是强模型，零样本已 92%。SFT / GRPO 在此设定下未带来提升、反而掉点，
+> 疑似由「生成截断 + 答案提取器脆弱」与「GRPO reward 对 `####` 格式硬依赖」导致，
+> 修复方案见 `reports/EXPERIMENT_REPORT.md` 遗留问题，待验证。
+
+---
+
+## 已知问题 / 后续
+
+- **8B SFT/GRPO 掉点**：初步诊断（1）SFT 后生成更长，`max_new_tokens=512` 截断使 `####` 出不来；
+  （2）`extract_num` 无 `####` 时回退取「最后一个数字」易误取推理链中间值；（3）GRPO reward
+  硬依赖 `####` 格式，base 采样极少输出该格式导致 `dead`、学不动。待修。
+- **8B GRPO-from-base（PhaseB）** 仍在 GPU 上运行，完成后结果补推。
+- 提交作者邮箱为占位（`yangzhichuan@users.noreply.github.com`），可在 GitHub 修改或本地 `git commit --amend --author`。

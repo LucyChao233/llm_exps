@@ -140,17 +140,17 @@ SFT-full 已把能力拉到 34%（接近此规模+数据量的上限）。GRPO �
 
 ## 6. 实验产物
 
-### 脚本
-- `train_qwen_gsm8k.py` — GSM8K 三种 SFT loss + baseline
-- `train_qwen_grpo.py` — GRPO（verifiable reward + group advantage + KL），支持 `--init_model` warm-start、`--G`、`--chunk`
-- `gen_final_report.py` — 本报告与全部图表生成
+### 脚本（`scripts/`）
+- `scripts/train_qwen_gsm8k.py` — GSM8K 三种 SFT loss + baseline
+- `scripts/train_qwen_grpo.py` — GRPO（verifiable reward + group advantage + KL），支持 `--init_model` warm-start、`--G`、`--chunk`
+- `scripts/gen_final_report.py` — 本报告与全部图表生成
 
-### 图表
-- `fig_main_panels.png` — 主图（2×2：loss×难度 / GSM8K全方法 / G准确率 / G显存）
-- `fig_negative_optimization.png` — answer_only 负优化（易vs难）
-- `fig_grpo_groupsize_tradeoff.png` — GRPO group-size：准确率平+显存线性
-- `fig_capability_ceiling.png` — 能力天花板：SFT注入，GRPO不破
-- `fig_all_methods_taxonomy.png` — 全方法横向分类对比
+### 图表（`reports/`）
+- `reports/fig_main_panels.png` — 主图（2×2：loss×难度 / GSM8K全方法 / G准确率 / G显存）
+- `reports/fig_negative_optimization.png` — answer_only 负优化（易vs难）
+- `reports/fig_grpo_groupsize_tradeoff.png` — GRPO group-size：准确率平+显存线性
+- `reports/fig_capability_ceiling.png` — 能力天花板：SFT注入，GRPO不破
+- `reports/fig_all_methods_taxonomy.png` — 全方法横向分类对比
 
 ### 权重与结果
 - `out_gsm8k_{baseline,answer_only,full,full_plus_answer}/` — SFT 各方案
