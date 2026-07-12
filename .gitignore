@@ -5,8 +5,8 @@
 *.pt
 *.pth
 Qwen2.5-0.5B/
-out_*/model/
-out_*/models/
+results/out_*/model/
+results/out_*/models/
 
 # ===== 数据集 =====
 gsm8k/

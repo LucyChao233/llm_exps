@@ -22,9 +22,9 @@ if im_end is not None and im_end >= 0:
 print("loading baseline ...")
 base = AutoModelForCausalLM.from_pretrained(BASE_MODEL, dtype=torch.bfloat16).to(DEVICE).eval()
 sft_paths = {
-    "answer_only": "out_answer_only/model",
-    "full": "out_full/model",
-    "full_plus_answer": "out_full_plus_answer/model",
+    "answer_only": "results/out_answer_only/model",
+    "full": "results/out_full/model",
+    "full_plus_answer": "results/out_full_plus_answer/model",
 }
 models = {}
 for k, p in sft_paths.items():

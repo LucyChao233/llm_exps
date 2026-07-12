@@ -9,7 +9,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 
 DEVICE = "cuda:2"
 BASE_MODEL = "Qwen2.5-0.5B"
-SFT_MODEL = "out_full/model"
+SFT_MODEL = "results/out_full/model"
 TEST = "../MiniMind/exp_loss_compare/test.jsonl"
 OUT_HTML = "qwen_sft_before_after.html"
 N = 12  # 展示条数

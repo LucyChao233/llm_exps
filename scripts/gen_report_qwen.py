@@ -18,7 +18,8 @@ def load(base, m):
         return None
 
 
-qwen = [load(HERE, m) for m in MODES]
+qwen_root = os.path.join(HERE, "..", "results")
+qwen = [load(qwen_root, m) for m in MODES]
 mini = [load(MINI, m) for m in MODES]
 
 # 图: 并排柱状
@@ -36,7 +37,7 @@ ax.set_ylabel("Test Exact Match (%)"); ax.set_ylim(0, 108)
 ax.set_title("Three SFT Loss Modes: MiniMind-26M vs Qwen2.5-0.5B")
 ax.legend(); ax.grid(axis="y", alpha=0.3)
 plt.tight_layout()
-out_png = os.path.join(HERE, "qwen_vs_minimind.png")
+out_png = os.path.join(HERE, "..", "reports", "qwen_vs_minimind.png")
 plt.savefig(out_png, dpi=130)
 print("saved", out_png)
 
@@ -71,5 +72,5 @@ md = f"""# 三种 SFT Loss 模式对比: MiniMind-26M vs Qwen2.5-0.5B
 
 ![对比图](qwen_vs_minimind.png)
 """
-open(os.path.join(HERE, "report_qwen_vs_minimind.md"), "w", encoding="utf-8").write(md)
+open(os.path.join(HERE, "..", "reports", "report_qwen_vs_minimind.md"), "w", encoding="utf-8").write(md)
 print("saved report_qwen_vs_minimind.md")

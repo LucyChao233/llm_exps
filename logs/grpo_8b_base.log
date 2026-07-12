@@ -386,3 +386,17 @@ RuntimeError: Key and Value must have the same sequence length
 [grpo] step 104/150 mean_reward=-0.125 loss=0.0000 dead=3/4
 [grpo] step 105/150 mean_reward=0.000 loss=0.0000 dead=4/4
 [grpo] step 106/150 mean_reward=-0.250 loss=0.0000 dead=3/4
+[grpo] step 107/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 108/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 109/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 110/150 mean_reward=-0.125 loss=0.0000 dead=3/4
+[grpo] step 111/150 mean_reward=-0.250 loss=0.0000 dead=3/4
+[grpo] step 112/150 mean_reward=-0.500 loss=0.0000 dead=4/4
+[grpo] step 113/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 114/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 115/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 116/150 mean_reward=-0.500 loss=0.0000 dead=4/4
+[grpo] step 117/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 118/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 119/150 mean_reward=0.000 loss=0.0000 dead=4/4
+[grpo] step 120/150 mean_reward=-0.125 loss=0.0000 dead=3/4

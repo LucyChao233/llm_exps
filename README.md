@@ -33,10 +33,10 @@ qwen_math_exp/
 │   ├── *.png                 #   全部结果图（主图 / 负优化 / 显存 / 天花板 …）
 │   └── qwen_loss_modes_compare.html
 ├── logs/                     # 各次运行的日志
-└── out_*/                    # 各实验输出（仅 result.json / loss_log.json 入库，模型权重被 gitignore）
+└── results/                  # 各实验输出（仅 result.json / loss_log.json 入库，模型权重被 gitignore）
 ```
 
-> 模型权重（`out_*/model/`、`Qwen2.5-0.5B/`、`*.safetensors`、`*.bin`）与数据集（`gsm8k/`、`Qwen3-VL-8B-Instruct/`）
+> 模型权重（`results/out_*/model/`、`Qwen2.5-0.5B/`、`*.safetensors`、`*.bin`）与数据集（`gsm8k/`、`Qwen3-VL-8B-Instruct/`）
 > 体积大，**不入库**，见下方「环境与数据」。
 
 ---
@@ -68,7 +68,7 @@ pip install torch transformers pandas matplotlib numpy
 python scripts/train_qwen_gsm8k.py \
   --loss_mode full \            # answer_only | full | full_plus_answer
   --model_path Qwen2.5-0.5B \
-  --out out_gsm8k_full --device cuda:0 --batch_size 4 --lr 1e-5 \
+  --out results/out_gsm8k_full --device cuda:0 --batch_size 4 --lr 1e-5 \
   --epochs 1 --gen_eval 512 --eval_samples 300 --grad_ckpt
 ```
 
@@ -76,7 +76,7 @@ python scripts/train_qwen_gsm8k.py \
 
 ```bash
 python scripts/train_qwen_grpo.py \
-  --init_model out_gsm8k_full/model \   # 或 ../Qwen2.5-0.5B 从 base 起步
+  --init_model results/out_gsm8k_full/model \   # 或 ../Qwen2.5-0.5B 从 base 起步
   --G 4 --batch 4 --n_prompts 600 --gen 384 \
   --lr 1e-6 --beta 0.04 --inner 2 --chunk 8 \
   --no_ref --grad_ckpt --out out_gsm8k_grpo --device cuda:0

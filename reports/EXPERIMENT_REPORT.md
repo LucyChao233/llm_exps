@@ -152,11 +152,11 @@ SFT-full 已把能力拉到 34%（接近此规模+数据量的上限）。GRPO �
 - `reports/fig_capability_ceiling.png` — 能力天花板：SFT注入，GRPO不破
 - `reports/fig_all_methods_taxonomy.png` — 全方法横向分类对比
 
-### 权重与结果
-- `out_gsm8k_{baseline,answer_only,full,full_plus_answer}/` — SFT 各方案
-- `out_gsm8k_grpo/` — GRPO from base (G=4)
-- `out_gsm8k_grpo_{g10,g20}/` — GRPO from base (G=10,20)
-- `out_grpo_sft_{g4,g10,g20}/` — GRPO from SFT-full (G=4,10,20)
+### 权重与结果（`results/`）
+- `results/out_gsm8k_{baseline,answer_only,full,full_plus_answer}/` — SFT 各方案
+- `results/out_gsm8k_grpo/` — GRPO from base (G=4)
+- `results/out_gsm8k_grpo_{g10,g20}/` — GRPO from base (G=10,20)
+- `results/out_grpo_sft_{g4,g10,g20}/` — GRPO from SFT-full (G=4,10,20)
 
 ### 数据
 - `gsm8k/` — GSM8K 数据集（openai/gsm8k, parquet）
