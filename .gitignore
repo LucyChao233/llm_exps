@@ -1,0 +1,22 @@
+# ===== 模型权重 (GB级, 不纳入版本控制) =====
+*.safetensors
+*.bin
+*.gguf
+*.pt
+*.pth
+Qwen2.5-0.5B/
+out_*/model/
+out_*/models/
+
+# ===== 数据集 =====
+gsm8k/
+
+# ===== Python 缓存 =====
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# ===== 系统与临时文件 =====
+.DS_Store
+*.swp

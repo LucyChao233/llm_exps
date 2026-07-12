@@ -1,0 +1,326 @@
+########## START baseline ##########
+/home/yangzhichuan/miniconda3/lib/python3.13/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.1) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[load] mode=baseline params=494.0M pad_id=151643
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+[baseline] test exact=0.0000 value=0.0000
+########## END baseline (exit=0) ##########
+########## START answer_only ##########
+/home/yangzhichuan/miniconda3/lib/python3.13/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.1) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[load] mode=answer_only params=494.0M pad_id=151643
+[answer_only] ep1 20/625 full=6.1908 ans=1.7291 loss=1.7291
+[answer_only] ep1 40/625 full=5.6487 ans=0.6396 loss=0.6396
+[answer_only] ep1 60/625 full=5.3992 ans=0.0503 loss=0.0503
+[answer_only] ep1 80/625 full=5.2267 ans=0.0137 loss=0.0137
+[answer_only] ep1 100/625 full=5.1153 ans=0.0043 loss=0.0043
+[answer_only] ep1 120/625 full=5.2225 ans=0.0228 loss=0.0228
+[answer_only] ep1 140/625 full=5.2527 ans=0.0029 loss=0.0029
+[answer_only] ep1 160/625 full=5.2742 ans=0.0025 loss=0.0025
+[answer_only] ep1 180/625 full=5.1911 ans=0.0467 loss=0.0467
+[answer_only] ep1 200/625 full=5.2468 ans=0.0008 loss=0.0008
+[answer_only] ep1 220/625 full=5.1802 ans=0.0018 loss=0.0018
+[answer_only] ep1 240/625 full=5.1579 ans=0.0019 loss=0.0019
+[answer_only] ep1 260/625 full=5.0812 ans=0.0012 loss=0.0012
+[answer_only] ep1 280/625 full=5.1254 ans=0.0006 loss=0.0006
+[answer_only] ep1 300/625 full=5.2558 ans=0.0004 loss=0.0004
+[answer_only] ep1 320/625 full=5.3656 ans=0.0003 loss=0.0003
+[answer_only] ep1 340/625 full=5.2474 ans=0.0072 loss=0.0072
+[answer_only] ep1 360/625 full=5.2985 ans=0.0049 loss=0.0049
+[answer_only] ep1 380/625 full=5.3572 ans=0.0005 loss=0.0005
+[answer_only] ep1 400/625 full=5.6438 ans=0.0009 loss=0.0009
+[answer_only] ep1 420/625 full=5.5064 ans=0.0021 loss=0.0021
+[answer_only] ep1 440/625 full=5.8181 ans=0.0002 loss=0.0002
+[answer_only] ep1 460/625 full=5.7783 ans=0.0233 loss=0.0233
+[answer_only] ep1 480/625 full=5.8105 ans=0.0164 loss=0.0164
+[answer_only] ep1 500/625 full=5.8353 ans=0.0002 loss=0.0002
+[answer_only] ep1 520/625 full=5.9257 ans=0.0002 loss=0.0002
+[answer_only] ep1 540/625 full=5.936 ans=0.0003 loss=0.0003
+[answer_only] ep1 560/625 full=5.952 ans=0.0001 loss=0.0001
+[answer_only] ep1 580/625 full=5.9632 ans=0.0001 loss=0.0001
+[answer_only] ep1 600/625 full=5.9852 ans=0.0001 loss=0.0001
+[answer_only] ep1 620/625 full=5.9337 ans=0.0001 loss=0.0001
+[answer_only] ep1 625/625 full=5.8308 ans=0.0001 loss=0.0001
+[answer_only] ep2 20/625 full=6.0228 ans=0.0001 loss=0.0001
+[answer_only] ep2 40/625 full=5.8952 ans=0.0001 loss=0.0001
+[answer_only] ep2 60/625 full=5.9532 ans=0.0001 loss=0.0001
+[answer_only] ep2 80/625 full=5.9476 ans=0.0007 loss=0.0007
+[answer_only] ep2 100/625 full=5.873 ans=0.0001 loss=0.0001
+[answer_only] ep2 120/625 full=5.9254 ans=0.0001 loss=0.0001
+[answer_only] ep2 140/625 full=5.9026 ans=0.0001 loss=0.0001
+[answer_only] ep2 160/625 full=5.9124 ans=0.0001 loss=0.0001
+[answer_only] ep2 180/625 full=5.8615 ans=0.0001 loss=0.0001
+[answer_only] ep2 200/625 full=5.9101 ans=0.0001 loss=0.0001
+[answer_only] ep2 220/625 full=5.8676 ans=0.0001 loss=0.0001
+[answer_only] ep2 240/625 full=5.8886 ans=0.0001 loss=0.0001
+[answer_only] ep2 260/625 full=5.893 ans=0.0001 loss=0.0001
+[answer_only] ep2 280/625 full=5.86 ans=0.0001 loss=0.0001
+[answer_only] ep2 300/625 full=5.8948 ans=0.0001 loss=0.0001
+[answer_only] ep2 320/625 full=5.7968 ans=0.0001 loss=0.0001
+[answer_only] ep2 340/625 full=5.8432 ans=0.0001 loss=0.0001
+[answer_only] ep2 360/625 full=5.8555 ans=0.0001 loss=0.0001
+[answer_only] ep2 380/625 full=5.8223 ans=0.0001 loss=0.0001
+[answer_only] ep2 400/625 full=5.7895 ans=0.0386 loss=0.0386
+[answer_only] ep2 420/625 full=5.8068 ans=0.0002 loss=0.0002
+[answer_only] ep2 440/625 full=5.7921 ans=0.0001 loss=0.0001
+[answer_only] ep2 460/625 full=5.6745 ans=0.0001 loss=0.0001
+[answer_only] ep2 480/625 full=5.7293 ans=0.0108 loss=0.0108
+[answer_only] ep2 500/625 full=5.6472 ans=0.0266 loss=0.0266
+[answer_only] ep2 520/625 full=5.5583 ans=0.0001 loss=0.0001
+[answer_only] ep2 540/625 full=5.5779 ans=0.0101 loss=0.0101
+[answer_only] ep2 560/625 full=5.5891 ans=0.0002 loss=0.0002
+[answer_only] ep2 580/625 full=5.0547 ans=0.004 loss=0.004
+[answer_only] ep2 600/625 full=5.3762 ans=0.0017 loss=0.0017
+[answer_only] ep2 620/625 full=5.3239 ans=0.0002 loss=0.0002
+[answer_only] ep2 625/625 full=5.3659 ans=0.0002 loss=0.0002
+[answer_only] ep3 20/625 full=5.1986 ans=0.0011 loss=0.0011
+[answer_only] ep3 40/625 full=5.2338 ans=0.0016 loss=0.0016
+[answer_only] ep3 60/625 full=5.1978 ans=0.0005 loss=0.0005
+[answer_only] ep3 80/625 full=5.3639 ans=0.0001 loss=0.0001
+[answer_only] ep3 100/625 full=5.4923 ans=0.0001 loss=0.0001
+[answer_only] ep3 120/625 full=5.5019 ans=0.0001 loss=0.0001
+[answer_only] ep3 140/625 full=5.52 ans=0.013 loss=0.013
+[answer_only] ep3 160/625 full=5.5004 ans=0.0001 loss=0.0001
+[answer_only] ep3 180/625 full=5.5297 ans=0.0001 loss=0.0001
+[answer_only] ep3 200/625 full=5.5221 ans=0.0001 loss=0.0001
+[answer_only] ep3 220/625 full=5.4675 ans=0.0001 loss=0.0001
+[answer_only] ep3 240/625 full=5.492 ans=0.0001 loss=0.0001
+[answer_only] ep3 260/625 full=5.4779 ans=0.0001 loss=0.0001
+[answer_only] ep3 280/625 full=5.5006 ans=0.0026 loss=0.0026
+[answer_only] ep3 300/625 full=5.4769 ans=0.0001 loss=0.0001
+[answer_only] ep3 320/625 full=5.5109 ans=0.0001 loss=0.0001
+[answer_only] ep3 340/625 full=5.5016 ans=0.0001 loss=0.0001
+[answer_only] ep3 360/625 full=5.4962 ans=0.0001 loss=0.0001
+[answer_only] ep3 380/625 full=5.5208 ans=0.0001 loss=0.0001
+[answer_only] ep3 400/625 full=5.4569 ans=0.0001 loss=0.0001
+[answer_only] ep3 420/625 full=5.5452 ans=0.0001 loss=0.0001
+[answer_only] ep3 440/625 full=5.4981 ans=0.0001 loss=0.0001
+[answer_only] ep3 460/625 full=5.4653 ans=0.0001 loss=0.0001
+[answer_only] ep3 480/625 full=5.5077 ans=0.0001 loss=0.0001
+[answer_only] ep3 500/625 full=5.5032 ans=0.0 loss=0.0
+[answer_only] ep3 520/625 full=5.5266 ans=0.0001 loss=0.0001
+[answer_only] ep3 540/625 full=5.4482 ans=0.0 loss=0.0
+[answer_only] ep3 560/625 full=5.5498 ans=0.0001 loss=0.0001
+[answer_only] ep3 580/625 full=5.5422 ans=0.0 loss=0.0
+[answer_only] ep3 600/625 full=5.569 ans=0.0001 loss=0.0001
+[answer_only] ep3 620/625 full=5.46 ans=0.0 loss=0.0
+[answer_only] ep3 625/625 full=5.489 ans=0.0 loss=0.0
+评估测试集 ...
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+[answer_only] test exact=0.9967 value=0.9967
+已保存 -> out_answer_only
+########## END answer_only (exit=0) ##########
+########## START full ##########
+/home/yangzhichuan/miniconda3/lib/python3.13/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.1) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[load] mode=full params=494.0M pad_id=151643
+[full] ep1 20/625 full=1.3019 ans=1.8136 loss=1.3019
+[full] ep1 40/625 full=0.6773 ans=0.7393 loss=0.6773
+[full] ep1 60/625 full=0.3769 ans=0.1614 loss=0.3769
+[full] ep1 80/625 full=0.2765 ans=0.0375 loss=0.2765
+[full] ep1 100/625 full=0.2449 ans=0.0238 loss=0.2449
+[full] ep1 120/625 full=0.268 ans=0.0466 loss=0.268
+[full] ep1 140/625 full=0.2621 ans=0.013 loss=0.2621
+[full] ep1 160/625 full=0.2468 ans=0.007 loss=0.2468
+[full] ep1 180/625 full=0.2564 ans=0.0174 loss=0.2564
+[full] ep1 200/625 full=0.2704 ans=0.003 loss=0.2704
+[full] ep1 220/625 full=0.2462 ans=0.0042 loss=0.2462
+[full] ep1 240/625 full=0.2502 ans=0.002 loss=0.2502
+[full] ep1 260/625 full=0.2818 ans=0.0076 loss=0.2818
+[full] ep1 280/625 full=0.26 ans=0.0311 loss=0.26
+[full] ep1 300/625 full=0.2549 ans=0.0076 loss=0.2549
+[full] ep1 320/625 full=0.2564 ans=0.0101 loss=0.2564
+[full] ep1 340/625 full=0.2696 ans=0.0025 loss=0.2696
+[full] ep1 360/625 full=0.256 ans=0.0143 loss=0.256
+[full] ep1 380/625 full=0.2731 ans=0.0016 loss=0.2731
+[full] ep1 400/625 full=0.2561 ans=0.0158 loss=0.2561
+[full] ep1 420/625 full=0.2504 ans=0.0024 loss=0.2504
+[full] ep1 440/625 full=0.2456 ans=0.0012 loss=0.2456
+[full] ep1 460/625 full=0.245 ans=0.002 loss=0.245
+[full] ep1 480/625 full=0.2597 ans=0.0053 loss=0.2597
+[full] ep1 500/625 full=0.246 ans=0.0008 loss=0.246
+[full] ep1 520/625 full=0.2474 ans=0.0009 loss=0.2474
+[full] ep1 540/625 full=0.2582 ans=0.0013 loss=0.2582
+[full] ep1 560/625 full=0.2507 ans=0.0007 loss=0.2507
+[full] ep1 580/625 full=0.2536 ans=0.0016 loss=0.2536
+[full] ep1 600/625 full=0.2695 ans=0.0712 loss=0.2695
+[full] ep1 620/625 full=0.2434 ans=0.0017 loss=0.2434
+[full] ep1 625/625 full=0.2677 ans=0.0025 loss=0.2677
+[full] ep2 20/625 full=0.2536 ans=0.0024 loss=0.2536
+[full] ep2 40/625 full=0.2543 ans=0.0006 loss=0.2543
+[full] ep2 60/625 full=0.2545 ans=0.0008 loss=0.2545
+[full] ep2 80/625 full=0.2466 ans=0.0006 loss=0.2466
+[full] ep2 100/625 full=0.2615 ans=0.0082 loss=0.2615
+[full] ep2 120/625 full=0.2551 ans=0.0008 loss=0.2551
+[full] ep2 140/625 full=0.2482 ans=0.0007 loss=0.2482
+[full] ep2 160/625 full=0.2501 ans=0.0005 loss=0.2501
+[full] ep2 180/625 full=0.2548 ans=0.0008 loss=0.2548
+[full] ep2 200/625 full=0.2511 ans=0.0005 loss=0.2511
+[full] ep2 220/625 full=0.2448 ans=0.0022 loss=0.2448
+[full] ep2 240/625 full=0.2608 ans=0.0021 loss=0.2608
+[full] ep2 260/625 full=0.2344 ans=0.0006 loss=0.2344
+[full] ep2 280/625 full=0.25 ans=0.0005 loss=0.25
+[full] ep2 300/625 full=0.2361 ans=0.0005 loss=0.2361
+[full] ep2 320/625 full=0.2508 ans=0.0008 loss=0.2508
+[full] ep2 340/625 full=0.2336 ans=0.0026 loss=0.2336
+[full] ep2 360/625 full=0.2458 ans=0.0042 loss=0.2458
+[full] ep2 380/625 full=0.2539 ans=0.0062 loss=0.2539
+[full] ep2 400/625 full=0.258 ans=0.0228 loss=0.258
+[full] ep2 420/625 full=0.2555 ans=0.0127 loss=0.2555
+[full] ep2 440/625 full=0.2626 ans=0.0267 loss=0.2626
+[full] ep2 460/625 full=0.2527 ans=0.004 loss=0.2527
+[full] ep2 480/625 full=0.2506 ans=0.0166 loss=0.2506
+[full] ep2 500/625 full=0.2515 ans=0.0013 loss=0.2515
+[full] ep2 520/625 full=0.2543 ans=0.0009 loss=0.2543
+[full] ep2 540/625 full=0.2492 ans=0.0146 loss=0.2492
+[full] ep2 560/625 full=0.2327 ans=0.0006 loss=0.2327
+[full] ep2 580/625 full=0.237 ans=0.0006 loss=0.237
+[full] ep2 600/625 full=0.2521 ans=0.0039 loss=0.2521
+[full] ep2 620/625 full=0.26 ans=0.0006 loss=0.26
+[full] ep2 625/625 full=0.228 ans=0.0005 loss=0.228
+[full] ep3 20/625 full=0.2563 ans=0.0005 loss=0.2563
+[full] ep3 40/625 full=0.2474 ans=0.0004 loss=0.2474
+[full] ep3 60/625 full=0.2517 ans=0.0004 loss=0.2517
+[full] ep3 80/625 full=0.2615 ans=0.0004 loss=0.2615
+[full] ep3 100/625 full=0.2446 ans=0.0005 loss=0.2446
+[full] ep3 120/625 full=0.2602 ans=0.0004 loss=0.2602
+[full] ep3 140/625 full=0.2541 ans=0.0005 loss=0.2541
+[full] ep3 160/625 full=0.2311 ans=0.0004 loss=0.2311
+[full] ep3 180/625 full=0.2337 ans=0.0004 loss=0.2337
+[full] ep3 200/625 full=0.2547 ans=0.0004 loss=0.2547
+[full] ep3 220/625 full=0.2443 ans=0.0004 loss=0.2443
+[full] ep3 240/625 full=0.2611 ans=0.0011 loss=0.2611
+[full] ep3 260/625 full=0.2533 ans=0.0004 loss=0.2533
+[full] ep3 280/625 full=0.2485 ans=0.0003 loss=0.2485
+[full] ep3 300/625 full=0.2604 ans=0.0003 loss=0.2604
+[full] ep3 320/625 full=0.2627 ans=0.0003 loss=0.2627
+[full] ep3 340/625 full=0.2423 ans=0.0004 loss=0.2423
+[full] ep3 360/625 full=0.2469 ans=0.0004 loss=0.2469
+[full] ep3 380/625 full=0.236 ans=0.0006 loss=0.236
+[full] ep3 400/625 full=0.2454 ans=0.0003 loss=0.2454
+[full] ep3 420/625 full=0.243 ans=0.0003 loss=0.243
+[full] ep3 440/625 full=0.2601 ans=0.0003 loss=0.2601
+[full] ep3 460/625 full=0.2457 ans=0.0003 loss=0.2457
+[full] ep3 480/625 full=0.2377 ans=0.0003 loss=0.2377
+[full] ep3 500/625 full=0.2603 ans=0.0003 loss=0.2603
+[full] ep3 520/625 full=0.2421 ans=0.0003 loss=0.2421
+[full] ep3 540/625 full=0.2619 ans=0.0003 loss=0.2619
+[full] ep3 560/625 full=0.2419 ans=0.0003 loss=0.2419
+[full] ep3 580/625 full=0.2541 ans=0.0003 loss=0.2541
+[full] ep3 600/625 full=0.2412 ans=0.0004 loss=0.2412
+[full] ep3 620/625 full=0.2444 ans=0.0004 loss=0.2444
+[full] ep3 625/625 full=0.2419 ans=0.0004 loss=0.2419
+评估测试集 ...
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+[full] test exact=1.0000 value=1.0000
+已保存 -> out_full
+########## END full (exit=0) ##########
+########## START full_plus_answer ##########
+/home/yangzhichuan/miniconda3/lib/python3.13/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.1) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[load] mode=full_plus_answer params=494.0M pad_id=151643
+[full_plus_answer] ep1 20/625 full=1.3538 ans=1.771 loss=3.1249
+[full_plus_answer] ep1 40/625 full=0.7516 ans=0.6805 loss=1.4321
+[full_plus_answer] ep1 60/625 full=0.4231 ans=0.14 loss=0.5631
+[full_plus_answer] ep1 80/625 full=0.3123 ans=0.0596 loss=0.3719
+[full_plus_answer] ep1 100/625 full=0.2571 ans=0.0148 loss=0.2719
+[full_plus_answer] ep1 120/625 full=0.2721 ans=0.0236 loss=0.2957
+[full_plus_answer] ep1 140/625 full=0.2607 ans=0.0117 loss=0.2724
+[full_plus_answer] ep1 160/625 full=0.251 ans=0.0034 loss=0.2544
+[full_plus_answer] ep1 180/625 full=0.2619 ans=0.0377 loss=0.2996
+[full_plus_answer] ep1 200/625 full=0.2724 ans=0.0015 loss=0.2739
+[full_plus_answer] ep1 220/625 full=0.2501 ans=0.0073 loss=0.2574
+[full_plus_answer] ep1 240/625 full=0.2501 ans=0.001 loss=0.2511
+[full_plus_answer] ep1 260/625 full=0.2825 ans=0.001 loss=0.2834
+[full_plus_answer] ep1 280/625 full=0.2554 ans=0.002 loss=0.2574
+[full_plus_answer] ep1 300/625 full=0.2557 ans=0.0006 loss=0.2563
+[full_plus_answer] ep1 320/625 full=0.2593 ans=0.0005 loss=0.2598
+[full_plus_answer] ep1 340/625 full=0.2742 ans=0.0075 loss=0.2817
+[full_plus_answer] ep1 360/625 full=0.2536 ans=0.0006 loss=0.2543
+[full_plus_answer] ep1 380/625 full=0.2729 ans=0.0004 loss=0.2733
+[full_plus_answer] ep1 400/625 full=0.2611 ans=0.0419 loss=0.303
+[full_plus_answer] ep1 420/625 full=0.253 ans=0.0009 loss=0.2539
+[full_plus_answer] ep1 440/625 full=0.245 ans=0.0003 loss=0.2453
+[full_plus_answer] ep1 460/625 full=0.2457 ans=0.0004 loss=0.2461
+[full_plus_answer] ep1 480/625 full=0.2583 ans=0.0009 loss=0.2592
+[full_plus_answer] ep1 500/625 full=0.2495 ans=0.0002 loss=0.2497
+[full_plus_answer] ep1 520/625 full=0.248 ans=0.0008 loss=0.2488
+[full_plus_answer] ep1 540/625 full=0.2581 ans=0.0003 loss=0.2583
+[full_plus_answer] ep1 560/625 full=0.2519 ans=0.0002 loss=0.2521
+[full_plus_answer] ep1 580/625 full=0.2538 ans=0.0002 loss=0.254
+[full_plus_answer] ep1 600/625 full=0.2607 ans=0.0003 loss=0.2609
+[full_plus_answer] ep1 620/625 full=0.2438 ans=0.0002 loss=0.244
+[full_plus_answer] ep1 625/625 full=0.2673 ans=0.0003 loss=0.2676
+[full_plus_answer] ep2 20/625 full=0.253 ans=0.0002 loss=0.2532
+[full_plus_answer] ep2 40/625 full=0.2555 ans=0.0004 loss=0.2558
+[full_plus_answer] ep2 60/625 full=0.2546 ans=0.0013 loss=0.2559
+[full_plus_answer] ep2 80/625 full=0.2463 ans=0.0134 loss=0.2596
+[full_plus_answer] ep2 100/625 full=0.2616 ans=0.0002 loss=0.2618
+[full_plus_answer] ep2 120/625 full=0.2554 ans=0.0002 loss=0.2556
+[full_plus_answer] ep2 140/625 full=0.249 ans=0.0001 loss=0.2491
+[full_plus_answer] ep2 160/625 full=0.2517 ans=0.0002 loss=0.2519
+[full_plus_answer] ep2 180/625 full=0.2552 ans=0.0002 loss=0.2554
+[full_plus_answer] ep2 200/625 full=0.2509 ans=0.0003 loss=0.2512
+[full_plus_answer] ep2 220/625 full=0.2446 ans=0.0014 loss=0.2459
+[full_plus_answer] ep2 240/625 full=0.2613 ans=0.0002 loss=0.2614
+[full_plus_answer] ep2 260/625 full=0.2327 ans=0.0014 loss=0.2341
+[full_plus_answer] ep2 280/625 full=0.2488 ans=0.0001 loss=0.2489
+[full_plus_answer] ep2 300/625 full=0.2366 ans=0.0001 loss=0.2367
+[full_plus_answer] ep2 320/625 full=0.2501 ans=0.0001 loss=0.2502
+[full_plus_answer] ep2 340/625 full=0.2324 ans=0.0001 loss=0.2326
+[full_plus_answer] ep2 360/625 full=0.2451 ans=0.0001 loss=0.2452
+[full_plus_answer] ep2 380/625 full=0.2536 ans=0.0003 loss=0.2538
+[full_plus_answer] ep2 400/625 full=0.2575 ans=0.0001 loss=0.2576
+[full_plus_answer] ep2 420/625 full=0.2548 ans=0.0129 loss=0.2677
+[full_plus_answer] ep2 440/625 full=0.2586 ans=0.0001 loss=0.2587
+[full_plus_answer] ep2 460/625 full=0.2521 ans=0.0001 loss=0.2522
+[full_plus_answer] ep2 480/625 full=0.2501 ans=0.0009 loss=0.251
+[full_plus_answer] ep2 500/625 full=0.2506 ans=0.0001 loss=0.2507
+[full_plus_answer] ep2 520/625 full=0.2551 ans=0.0001 loss=0.2552
+[full_plus_answer] ep2 540/625 full=0.248 ans=0.0001 loss=0.2482
+[full_plus_answer] ep2 560/625 full=0.2341 ans=0.0001 loss=0.2342
+[full_plus_answer] ep2 580/625 full=0.2381 ans=0.0001 loss=0.2382
+[full_plus_answer] ep2 600/625 full=0.2517 ans=0.0001 loss=0.2518
+[full_plus_answer] ep2 620/625 full=0.2595 ans=0.0001 loss=0.2596
+[full_plus_answer] ep2 625/625 full=0.2286 ans=0.0001 loss=0.2287
+[full_plus_answer] ep3 20/625 full=0.2564 ans=0.0001 loss=0.2565
+[full_plus_answer] ep3 40/625 full=0.2466 ans=0.0001 loss=0.2466
+[full_plus_answer] ep3 60/625 full=0.2521 ans=0.0001 loss=0.2522
+[full_plus_answer] ep3 80/625 full=0.2609 ans=0.0001 loss=0.261
+[full_plus_answer] ep3 100/625 full=0.245 ans=0.0002 loss=0.2452
+[full_plus_answer] ep3 120/625 full=0.2606 ans=0.0001 loss=0.2607
+[full_plus_answer] ep3 140/625 full=0.2534 ans=0.0001 loss=0.2535
+[full_plus_answer] ep3 160/625 full=0.2309 ans=0.0001 loss=0.2311
+[full_plus_answer] ep3 180/625 full=0.2332 ans=0.0001 loss=0.2333
+[full_plus_answer] ep3 200/625 full=0.2555 ans=0.0001 loss=0.2556
+[full_plus_answer] ep3 220/625 full=0.2442 ans=0.0001 loss=0.2443
+[full_plus_answer] ep3 240/625 full=0.2589 ans=0.0001 loss=0.259
+[full_plus_answer] ep3 260/625 full=0.2532 ans=0.0001 loss=0.2532
+[full_plus_answer] ep3 280/625 full=0.2474 ans=0.0001 loss=0.2475
+[full_plus_answer] ep3 300/625 full=0.2611 ans=0.0001 loss=0.2612
+[full_plus_answer] ep3 320/625 full=0.2609 ans=0.0001 loss=0.261
+[full_plus_answer] ep3 340/625 full=0.2423 ans=0.0001 loss=0.2424
+[full_plus_answer] ep3 360/625 full=0.2471 ans=0.0001 loss=0.2472
+[full_plus_answer] ep3 380/625 full=0.2349 ans=0.0001 loss=0.235
+[full_plus_answer] ep3 400/625 full=0.245 ans=0.0001 loss=0.2452
+[full_plus_answer] ep3 420/625 full=0.2433 ans=0.0001 loss=0.2434
+[full_plus_answer] ep3 440/625 full=0.2599 ans=0.0001 loss=0.26
+[full_plus_answer] ep3 460/625 full=0.2465 ans=0.0001 loss=0.2465
+[full_plus_answer] ep3 480/625 full=0.2381 ans=0.0019 loss=0.24
+[full_plus_answer] ep3 500/625 full=0.2603 ans=0.0001 loss=0.2604
+[full_plus_answer] ep3 520/625 full=0.2413 ans=0.0001 loss=0.2414
+[full_plus_answer] ep3 540/625 full=0.2615 ans=0.0001 loss=0.2616
+[full_plus_answer] ep3 560/625 full=0.243 ans=0.0001 loss=0.2431
+[full_plus_answer] ep3 580/625 full=0.2531 ans=0.0002 loss=0.2532
+[full_plus_answer] ep3 600/625 full=0.2416 ans=0.0001 loss=0.2417
+[full_plus_answer] ep3 620/625 full=0.2428 ans=0.0001 loss=0.2429
+[full_plus_answer] ep3 625/625 full=0.2418 ans=0.0001 loss=0.2419
+评估测试集 ...
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+[full_plus_answer] test exact=1.0000 value=1.0000
+已保存 -> out_full_plus_answer
+########## END full_plus_answer (exit=0) ##########

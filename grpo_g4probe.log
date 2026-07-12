@@ -1,0 +1,6 @@
+/home/yangzhichuan/miniconda3/lib/python3.13/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.1) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+[grpo] prompts=8 G=4 batch=4 gen=200 lr=1e-06 beta=0.04
+[grpo] step 0/2 mean_reward=0.062 loss=0.0000 adv_std=0.125
+[grpo] step 1/2 mean_reward=0.125 loss=0.0044 adv_std=0.250
+[grpo] training peak GPU memory = 16.18 GB  (G=4, batch=4, rollouts/step=16)

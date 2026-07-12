@@ -1,0 +1,915 @@
+{
+  "metrics": {
+    "exact_match": 0.8533333333333334,
+    "n": 300
+  },
+  "history": [
+    {
+      "step": 0,
+      "mean_reward": 1.984375,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 1,
+      "mean_reward": 1.75,
+      "loss": -0.0001930147409439087,
+      "n_dead": 1
+    },
+    {
+      "step": 2,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 3,
+      "mean_reward": 1.75,
+      "loss": 0.0005222037434577942,
+      "n_dead": 2
+    },
+    {
+      "step": 4,
+      "mean_reward": 1.375,
+      "loss": 5.289912223815918e-06,
+      "n_dead": 3
+    },
+    {
+      "step": 5,
+      "mean_reward": 2.0,
+      "loss": -0.00044273585081100464,
+      "n_dead": 2
+    },
+    {
+      "step": 6,
+      "mean_reward": 1.875,
+      "loss": -0.0007939562201499939,
+      "n_dead": 2
+    },
+    {
+      "step": 7,
+      "mean_reward": 2.125,
+      "loss": -0.00012216717004776,
+      "n_dead": 3
+    },
+    {
+      "step": 8,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 9,
+      "mean_reward": 1.875,
+      "loss": -0.0007388703525066376,
+      "n_dead": 3
+    },
+    {
+      "step": 10,
+      "mean_reward": 2.0,
+      "loss": -0.0009088329970836639,
+      "n_dead": 3
+    },
+    {
+      "step": 11,
+      "mean_reward": 1.875,
+      "loss": -0.0010234862565994263,
+      "n_dead": 3
+    },
+    {
+      "step": 12,
+      "mean_reward": 1.75,
+      "loss": -0.0027475059032440186,
+      "n_dead": 1
+    },
+    {
+      "step": 13,
+      "mean_reward": 2.125,
+      "loss": -0.001207541674375534,
+      "n_dead": 3
+    },
+    {
+      "step": 14,
+      "mean_reward": 1.875,
+      "loss": -0.0029381439089775085,
+      "n_dead": 2
+    },
+    {
+      "step": 15,
+      "mean_reward": 2.125,
+      "loss": -0.0014433637261390686,
+      "n_dead": 3
+    },
+    {
+      "step": 16,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 17,
+      "mean_reward": 2.0,
+      "loss": -0.0029181167483329773,
+      "n_dead": 3
+    },
+    {
+      "step": 18,
+      "mean_reward": 1.375,
+      "loss": -0.0018500611186027527,
+      "n_dead": 3
+    },
+    {
+      "step": 19,
+      "mean_reward": 1.875,
+      "loss": -0.002386622130870819,
+      "n_dead": 2
+    },
+    {
+      "step": 20,
+      "mean_reward": 1.234375,
+      "loss": -0.0025608898140490055,
+      "n_dead": 2
+    },
+    {
+      "step": 21,
+      "mean_reward": 2.125,
+      "loss": -0.0010620839893817902,
+      "n_dead": 3
+    },
+    {
+      "step": 22,
+      "mean_reward": 1.625,
+      "loss": -0.0028899163007736206,
+      "n_dead": 2
+    },
+    {
+      "step": 23,
+      "mean_reward": 2.125,
+      "loss": -0.0025791190564632416,
+      "n_dead": 3
+    },
+    {
+      "step": 24,
+      "mean_reward": 1.75,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 25,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 26,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 27,
+      "mean_reward": 1.75,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 28,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 29,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 30,
+      "mean_reward": 2.0,
+      "loss": -0.001705273985862732,
+      "n_dead": 2
+    },
+    {
+      "step": 31,
+      "mean_reward": 2.125,
+      "loss": -0.0011814050376415253,
+      "n_dead": 3
+    },
+    {
+      "step": 32,
+      "mean_reward": 2.0,
+      "loss": -0.0010925717651844025,
+      "n_dead": 3
+    },
+    {
+      "step": 33,
+      "mean_reward": 2.0,
+      "loss": -0.0015758424997329712,
+      "n_dead": 3
+    },
+    {
+      "step": 34,
+      "mean_reward": 2.125,
+      "loss": -0.0008233338594436646,
+      "n_dead": 3
+    },
+    {
+      "step": 35,
+      "mean_reward": 1.875,
+      "loss": -0.0004888847470283508,
+      "n_dead": 3
+    },
+    {
+      "step": 36,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 37,
+      "mean_reward": 1.875,
+      "loss": -0.0009330511093139648,
+      "n_dead": 2
+    },
+    {
+      "step": 38,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 39,
+      "mean_reward": 1.375,
+      "loss": -0.0010377317667007446,
+      "n_dead": 2
+    },
+    {
+      "step": 40,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 41,
+      "mean_reward": 2.0,
+      "loss": -0.0005529932677745819,
+      "n_dead": 3
+    },
+    {
+      "step": 42,
+      "mean_reward": 0.703125,
+      "loss": -0.0005120523273944855,
+      "n_dead": 2
+    },
+    {
+      "step": 43,
+      "mean_reward": 2.125,
+      "loss": -0.0008114427328109741,
+      "n_dead": 3
+    },
+    {
+      "step": 44,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 45,
+      "mean_reward": 1.359375,
+      "loss": -0.0006964839994907379,
+      "n_dead": 2
+    },
+    {
+      "step": 46,
+      "mean_reward": 2.0,
+      "loss": -0.0009431540966033936,
+      "n_dead": 3
+    },
+    {
+      "step": 47,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 48,
+      "mean_reward": 1.75,
+      "loss": -0.0010032951831817627,
+      "n_dead": 1
+    },
+    {
+      "step": 49,
+      "mean_reward": 1.875,
+      "loss": -0.0005996488034725189,
+      "n_dead": 2
+    },
+    {
+      "step": 50,
+      "mean_reward": 1.875,
+      "loss": 0.0003136582672595978,
+      "n_dead": 2
+    },
+    {
+      "step": 51,
+      "mean_reward": 2.125,
+      "loss": 4.8376619815826416e-05,
+      "n_dead": 3
+    },
+    {
+      "step": 52,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 53,
+      "mean_reward": 2.125,
+      "loss": 6.086379289627075e-05,
+      "n_dead": 3
+    },
+    {
+      "step": 54,
+      "mean_reward": 1.734375,
+      "loss": 0.00043955445289611816,
+      "n_dead": 1
+    },
+    {
+      "step": 55,
+      "mean_reward": 2.0,
+      "loss": -0.00032608211040496826,
+      "n_dead": 2
+    },
+    {
+      "step": 56,
+      "mean_reward": 2.125,
+      "loss": -0.00022857263684272766,
+      "n_dead": 3
+    },
+    {
+      "step": 57,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 58,
+      "mean_reward": 2.0,
+      "loss": -0.00030750036239624023,
+      "n_dead": 3
+    },
+    {
+      "step": 59,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 60,
+      "mean_reward": 2.125,
+      "loss": -0.0005188807845115662,
+      "n_dead": 3
+    },
+    {
+      "step": 61,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 62,
+      "mean_reward": 1.625,
+      "loss": 0.00028732791543006897,
+      "n_dead": 2
+    },
+    {
+      "step": 63,
+      "mean_reward": 2.0,
+      "loss": -0.0003597661852836609,
+      "n_dead": 2
+    },
+    {
+      "step": 64,
+      "mean_reward": 2.125,
+      "loss": 0.00018300861120224,
+      "n_dead": 3
+    },
+    {
+      "step": 65,
+      "mean_reward": 1.625,
+      "loss": -7.18235969543457e-06,
+      "n_dead": 0
+    },
+    {
+      "step": 66,
+      "mean_reward": 2.125,
+      "loss": -0.000455223023891449,
+      "n_dead": 3
+    },
+    {
+      "step": 67,
+      "mean_reward": 2.125,
+      "loss": -0.0003574937582015991,
+      "n_dead": 3
+    },
+    {
+      "step": 68,
+      "mean_reward": 1.984375,
+      "loss": 6.280839443206787e-06,
+      "n_dead": 3
+    },
+    {
+      "step": 69,
+      "mean_reward": 1.5,
+      "loss": 0.0001978948712348938,
+      "n_dead": 3
+    },
+    {
+      "step": 70,
+      "mean_reward": 1.875,
+      "loss": 0.0003637075424194336,
+      "n_dead": 2
+    },
+    {
+      "step": 71,
+      "mean_reward": 2.125,
+      "loss": -7.533654570579529e-05,
+      "n_dead": 3
+    },
+    {
+      "step": 72,
+      "mean_reward": 1.875,
+      "loss": -8.44523310661316e-06,
+      "n_dead": 3
+    },
+    {
+      "step": 73,
+      "mean_reward": 1.75,
+      "loss": -0.0004199221730232239,
+      "n_dead": 1
+    },
+    {
+      "step": 74,
+      "mean_reward": 1.75,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 75,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 76,
+      "mean_reward": 1.453125,
+      "loss": 3.725290298461914e-09,
+      "n_dead": 2
+    },
+    {
+      "step": 77,
+      "mean_reward": 2.125,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 78,
+      "mean_reward": 2.125,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 79,
+      "mean_reward": 1.625,
+      "loss": 0.0,
+      "n_dead": 1
+    },
+    {
+      "step": 80,
+      "mean_reward": 1.875,
+      "loss": 3.725290298461914e-09,
+      "n_dead": 2
+    },
+    {
+      "step": 81,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 82,
+      "mean_reward": 1.875,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 83,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 84,
+      "mean_reward": 1.75,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 85,
+      "mean_reward": 2.125,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 86,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 87,
+      "mean_reward": 1.75,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 88,
+      "mean_reward": 2.125,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 89,
+      "mean_reward": 2.0,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 90,
+      "mean_reward": 1.75,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 91,
+      "mean_reward": 2.0,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 92,
+      "mean_reward": 2.0,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 93,
+      "mean_reward": 1.859375,
+      "loss": -7.450580596923828e-09,
+      "n_dead": 3
+    },
+    {
+      "step": 94,
+      "mean_reward": 1.75,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 95,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 96,
+      "mean_reward": 1.734375,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 97,
+      "mean_reward": 1.484375,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 98,
+      "mean_reward": 1.75,
+      "loss": -3.725290298461914e-09,
+      "n_dead": 1
+    },
+    {
+      "step": 99,
+      "mean_reward": 2.0,
+      "loss": -3.725290298461914e-09,
+      "n_dead": 3
+    },
+    {
+      "step": 100,
+      "mean_reward": 2.0,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 101,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 102,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 103,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 104,
+      "mean_reward": 1.234375,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 105,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 106,
+      "mean_reward": 2.0,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 107,
+      "mean_reward": 1.625,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 108,
+      "mean_reward": 2.125,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 109,
+      "mean_reward": 1.875,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 110,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 111,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 112,
+      "mean_reward": 2.125,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 113,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 114,
+      "mean_reward": 2.125,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 115,
+      "mean_reward": 2.125,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 116,
+      "mean_reward": 2.125,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 117,
+      "mean_reward": 1.875,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 118,
+      "mean_reward": 2.0,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 119,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 120,
+      "mean_reward": 2.0,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 121,
+      "mean_reward": 1.75,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 122,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 123,
+      "mean_reward": 2.0,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 124,
+      "mean_reward": 1.734375,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 125,
+      "mean_reward": 2.0,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 126,
+      "mean_reward": 1.625,
+      "loss": 0.0,
+      "n_dead": 1
+    },
+    {
+      "step": 127,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 128,
+      "mean_reward": 2.0,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 129,
+      "mean_reward": 2.125,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 130,
+      "mean_reward": 1.625,
+      "loss": 7.450580596923828e-09,
+      "n_dead": 1
+    },
+    {
+      "step": 131,
+      "mean_reward": 1.75,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 132,
+      "mean_reward": 2.0,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 133,
+      "mean_reward": 1.734375,
+      "loss": 1.30385160446167e-08,
+      "n_dead": 3
+    },
+    {
+      "step": 134,
+      "mean_reward": 2.0,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 135,
+      "mean_reward": 2.125,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 136,
+      "mean_reward": 2.0,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 137,
+      "mean_reward": 1.875,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 138,
+      "mean_reward": 2.125,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 139,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 140,
+      "mean_reward": 1.875,
+      "loss": 0.0,
+      "n_dead": 1
+    },
+    {
+      "step": 141,
+      "mean_reward": 1.75,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 142,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 143,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 144,
+      "mean_reward": 1.5,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 145,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    },
+    {
+      "step": 146,
+      "mean_reward": 1.875,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 147,
+      "mean_reward": 2.0,
+      "loss": 0.0,
+      "n_dead": 2
+    },
+    {
+      "step": 148,
+      "mean_reward": 2.125,
+      "loss": 0.0,
+      "n_dead": 3
+    },
+    {
+      "step": 149,
+      "mean_reward": 2.25,
+      "loss": 0.0,
+      "n_dead": 4
+    }
+  ],
+  "peak_memory_gb": 43.965918208,
+  "config": {
+    "G": 4,
+    "batch": 4,
+    "n_prompts": 600,
+    "gen": 384
+  }
+}

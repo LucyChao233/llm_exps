@@ -1,0 +1,13 @@
+{
+  "loss_mode": "full_plus_answer",
+  "answer_weight": 1.0,
+  "epochs": 3,
+  "lr": 2e-05,
+  "batch_size": 32,
+  "metrics": {
+    "total": 600,
+    "exact_match": 1.0,
+    "value_match": 1.0
+  },
+  "train_seconds": 209.1
+}

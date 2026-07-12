@@ -1,0 +1,8 @@
+[2026-07-12 05:03:24] === 8B pipeline start (GPU2) ===
+[2026-07-12 05:03:24] === Phase1: SFT full ===
+[2026-07-12 05:55:47] === Phase1 done (exit=0) ===
+[2026-07-12 05:55:47] === Phase2: GRPO from SFT ===
+[2026-07-12 06:35:14] === Phase2 done (exit=0) ===
+[2026-07-12 06:35:14] === Phase3: GRPO from base ===
+[2026-07-12 07:25:41] === Phase3 done (exit=0) ===
+[2026-07-12 07:25:41] === 8B pipeline ALL DONE ===

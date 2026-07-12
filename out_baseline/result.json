@@ -1,0 +1,8 @@
+{
+  "loss_mode": "baseline",
+  "metrics": {
+    "total": 600,
+    "exact_match": 0.0,
+    "value_match": 0.0
+  }
+}

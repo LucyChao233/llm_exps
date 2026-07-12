@@ -1,0 +1,137 @@
+/home/yangzhichuan/miniconda3/lib/python3.13/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.1) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+[grpo] prompts=500 G=4 batch=4 gen=200 lr=1e-06 beta=0.004 init=out_gsm8k_full/model
+[grpo] step 0/125 mean_reward=0.725 loss=0.0000 adv_std=0.250
+[grpo] step 1/125 mean_reward=0.281 loss=0.0126 adv_std=0.282
+[grpo] step 2/125 mean_reward=0.469 loss=0.0482 adv_std=0.263
+[grpo] step 3/125 mean_reward=0.519 loss=0.0574 adv_std=0.152
+[grpo] step 4/125 mean_reward=0.413 loss=0.0394 adv_std=0.375
+[grpo] step 5/125 mean_reward=0.288 loss=0.0344 adv_std=0.269
+[grpo] step 6/125 mean_reward=0.406 loss=-0.0048 adv_std=0.277
+[grpo] step 7/125 mean_reward=0.469 loss=0.0827 adv_std=0.546
+[grpo] step 8/125 mean_reward=0.594 loss=0.0156 adv_std=0.296
+[grpo] step 9/125 mean_reward=0.525 loss=-0.0249 adv_std=0.287
+[grpo] step 10/125 mean_reward=0.850 loss=0.1034 adv_std=0.250
+[grpo] step 11/125 mean_reward=0.413 loss=0.1744 adv_std=0.375
+[grpo] step 12/125 mean_reward=0.538 loss=-0.0178 adv_std=0.375
+[grpo] step 13/125 mean_reward=0.656 loss=0.0670 adv_std=0.282
+[grpo] step 14/125 mean_reward=0.850 loss=0.0080 adv_std=0.250
+[grpo] step 15/125 mean_reward=0.350 loss=0.0711 adv_std=0.250
+[grpo] step 16/125 mean_reward=0.469 loss=0.0158 adv_std=0.263
+[grpo] step 17/125 mean_reward=0.850 loss=0.0684 adv_std=0.289
+[grpo] step 18/125 mean_reward=0.200 loss=-0.0557 adv_std=0.275
+[grpo] step 19/125 mean_reward=0.325 loss=-0.0000 adv_std=0.000
+[grpo] step 20/125 mean_reward=0.600 loss=-0.0339 adv_std=0.539
+[grpo] step 21/125 mean_reward=0.144 loss=0.0668 adv_std=0.152
+[grpo] step 22/125 mean_reward=0.213 loss=0.0350 adv_std=0.159
+[grpo] step 23/125 mean_reward=0.413 loss=-0.0235 adv_std=0.414
+[grpo] step 24/125 mean_reward=0.538 loss=0.0113 adv_std=0.269
+[grpo] step 25/125 mean_reward=0.406 loss=0.0002 adv_std=0.138
+[grpo] step 26/125 mean_reward=0.425 loss=0.0331 adv_std=0.275
+[grpo] step 27/125 mean_reward=0.519 loss=0.0482 adv_std=0.282
+[grpo] step 28/125 mean_reward=0.263 loss=0.0603 adv_std=0.304
+[grpo] step 29/125 mean_reward=0.581 loss=0.0349 adv_std=0.264
+[grpo] step 30/125 mean_reward=0.719 loss=0.0128 adv_std=0.391
+[grpo] step 31/125 mean_reward=0.413 loss=-0.0318 adv_std=0.375
+[grpo] step 32/125 mean_reward=0.913 loss=-0.0064 adv_std=0.269
+[grpo] step 33/125 mean_reward=0.600 loss=0.0262 adv_std=0.394
+[grpo] step 34/125 mean_reward=0.531 loss=0.0273 adv_std=0.282
+[grpo] step 35/125 mean_reward=0.150 loss=0.0340 adv_std=0.139
+[grpo] step 36/125 mean_reward=0.469 loss=0.1013 adv_std=0.157
+[grpo] step 37/125 mean_reward=0.538 loss=0.0379 adv_std=0.375
+[grpo] step 38/125 mean_reward=0.850 loss=0.1547 adv_std=0.394
+[grpo] step 39/125 mean_reward=0.413 loss=-0.0131 adv_std=0.269
+[grpo] step 40/125 mean_reward=0.513 loss=0.0390 adv_std=0.125
+[grpo] step 41/125 mean_reward=0.594 loss=0.0283 adv_std=0.263
+[grpo] step 42/125 mean_reward=0.213 loss=0.0438 adv_std=0.264
+[grpo] step 43/125 mean_reward=0.638 loss=0.0528 adv_std=0.148
+[grpo] step 44/125 mean_reward=0.656 loss=0.0746 adv_std=0.282
+[grpo] step 45/125 mean_reward=0.663 loss=-0.0065 adv_std=0.519
+[grpo] step 46/125 mean_reward=0.275 loss=0.0945 adv_std=0.284
+[grpo] step 47/125 mean_reward=0.788 loss=-0.0061 adv_std=0.269
+[grpo] step 48/125 mean_reward=0.850 loss=0.0006 adv_std=0.000
+[grpo] step 49/125 mean_reward=0.600 loss=0.0915 adv_std=0.539
+[grpo] step 50/125 mean_reward=0.331 loss=-0.0417 adv_std=0.027
+[grpo] step 51/125 mean_reward=0.469 loss=-0.0093 adv_std=0.263
+[grpo] step 52/125 mean_reward=0.156 loss=0.0197 adv_std=0.138
+[grpo] step 53/125 mean_reward=0.844 loss=0.0594 adv_std=0.013
+[grpo] step 54/125 mean_reward=0.394 loss=0.0414 adv_std=0.138
+[grpo] step 55/125 mean_reward=0.600 loss=-0.0067 adv_std=0.500
+[grpo] step 56/125 mean_reward=0.531 loss=-0.0144 adv_std=0.387
+[grpo] step 57/125 mean_reward=0.350 loss=0.0275 adv_std=0.394
+[grpo] step 58/125 mean_reward=0.638 loss=0.2228 adv_std=0.132
+[grpo] step 59/125 mean_reward=0.538 loss=-0.0061 adv_std=0.375
+[grpo] step 60/125 mean_reward=0.269 loss=-0.0126 adv_std=0.282
+[grpo] step 61/125 mean_reward=0.538 loss=0.0860 adv_std=0.414
+[grpo] step 62/125 mean_reward=0.281 loss=-0.0127 adv_std=0.387
+[grpo] step 63/125 mean_reward=0.475 loss=-0.0006 adv_std=0.433
+[grpo] step 64/125 mean_reward=0.350 loss=-0.0005 adv_std=0.394
+[grpo] step 65/125 mean_reward=0.656 loss=-0.0004 adv_std=0.282
+[grpo] step 66/125 mean_reward=0.663 loss=0.0000 adv_std=0.375
+[grpo] step 67/125 mean_reward=0.406 loss=-0.0000 adv_std=0.138
+[grpo] step 68/125 mean_reward=0.338 loss=0.0003 adv_std=0.025
+[grpo] step 69/125 mean_reward=0.350 loss=-0.0002 adv_std=0.250
+[grpo] step 70/125 mean_reward=0.788 loss=-0.0000 adv_std=0.414
+[grpo] step 71/125 mean_reward=0.663 loss=0.0001 adv_std=0.375
+[grpo] step 72/125 mean_reward=0.788 loss=-0.0000 adv_std=0.125
+[grpo] step 73/125 mean_reward=0.388 loss=-0.0000 adv_std=0.150
+[grpo] step 74/125 mean_reward=0.656 loss=0.0008 adv_std=0.282
+[grpo] step 75/125 mean_reward=0.538 loss=-0.0001 adv_std=0.269
+[grpo] step 76/125 mean_reward=0.788 loss=-0.0001 adv_std=0.125
+[grpo] step 77/125 mean_reward=0.394 loss=-0.0003 adv_std=0.394
+[grpo] step 78/125 mean_reward=0.913 loss=-0.0003 adv_std=0.269
+[grpo] step 79/125 mean_reward=0.725 loss=-0.0002 adv_std=0.250
+[grpo] step 80/125 mean_reward=0.213 loss=-0.0003 adv_std=0.264
+[grpo] step 81/125 mean_reward=0.650 loss=0.0003 adv_std=0.284
+[grpo] step 82/125 mean_reward=0.350 loss=-0.0004 adv_std=0.000
+[grpo] step 83/125 mean_reward=0.469 loss=-0.0002 adv_std=0.263
+[grpo] step 84/125 mean_reward=0.913 loss=0.0007 adv_std=0.269
+[grpo] step 85/125 mean_reward=0.463 loss=0.0003 adv_std=0.409
+[grpo] step 86/125 mean_reward=0.406 loss=-0.0003 adv_std=0.282
+[grpo] step 87/125 mean_reward=0.581 loss=0.0000 adv_std=0.269
+[grpo] step 88/125 mean_reward=0.788 loss=-0.0000 adv_std=0.269
+[grpo] step 89/125 mean_reward=0.350 loss=0.0000 adv_std=0.250
+[grpo] step 90/125 mean_reward=0.719 loss=0.0001 adv_std=0.399
+[grpo] step 91/125 mean_reward=0.538 loss=0.0010 adv_std=0.269
+[grpo] step 92/125 mean_reward=0.531 loss=-0.0001 adv_std=0.421
+[grpo] step 93/125 mean_reward=0.788 loss=0.0001 adv_std=0.125
+[grpo] step 94/125 mean_reward=0.150 loss=-0.0002 adv_std=0.139
+[grpo] step 95/125 mean_reward=0.344 loss=-0.0001 adv_std=0.301
+[grpo] step 96/125 mean_reward=0.475 loss=0.0000 adv_std=0.250
+[grpo] step 97/125 mean_reward=0.144 loss=-0.0005 adv_std=0.138
+[grpo] step 98/125 mean_reward=0.413 loss=-0.0000 adv_std=0.375
+[grpo] step 99/125 mean_reward=0.138 loss=-0.0005 adv_std=0.164
+[grpo] step 100/125 mean_reward=0.663 loss=-0.0008 adv_std=0.519
+[grpo] step 101/125 mean_reward=0.406 loss=0.0004 adv_std=0.380
+[grpo] step 102/125 mean_reward=0.406 loss=-0.0003 adv_std=0.387
+[grpo] step 103/125 mean_reward=0.725 loss=0.0001 adv_std=0.144
+[grpo] step 104/125 mean_reward=0.394 loss=-0.0001 adv_std=0.387
+[grpo] step 105/125 mean_reward=0.850 loss=0.0004 adv_std=0.394
+[grpo] step 106/125 mean_reward=0.413 loss=0.0006 adv_std=0.269
+[grpo] step 107/125 mean_reward=0.513 loss=0.0001 adv_std=0.392
+[grpo] step 108/125 mean_reward=0.600 loss=0.0006 adv_std=0.250
+[grpo] step 109/125 mean_reward=0.663 loss=0.0001 adv_std=0.125
+[grpo] step 110/125 mean_reward=0.725 loss=-0.0001 adv_std=0.144
+[grpo] step 111/125 mean_reward=0.344 loss=-0.0001 adv_std=0.296
+[grpo] step 112/125 mean_reward=0.713 loss=0.0001 adv_std=0.264
+[grpo] step 113/125 mean_reward=0.531 loss=-0.0005 adv_std=0.524
+[grpo] step 114/125 mean_reward=0.531 loss=-0.0002 adv_std=0.138
+[grpo] step 115/125 mean_reward=0.594 loss=0.0004 adv_std=0.013
+[grpo] step 116/125 mean_reward=0.413 loss=-0.0002 adv_std=0.375
+[grpo] step 117/125 mean_reward=0.469 loss=0.0004 adv_std=0.441
+[grpo] step 118/125 mean_reward=0.413 loss=-0.0001 adv_std=0.375
+[grpo] step 119/125 mean_reward=0.594 loss=-0.0001 adv_std=0.407
+[grpo] step 120/125 mean_reward=0.913 loss=0.0001 adv_std=0.125
+[grpo] step 121/125 mean_reward=0.406 loss=-0.0003 adv_std=0.418
+[grpo] step 122/125 mean_reward=0.413 loss=-0.0000 adv_std=0.125
+[grpo] step 123/125 mean_reward=0.788 loss=-0.0000 adv_std=0.125
+[grpo] step 124/125 mean_reward=0.594 loss=-0.0002 adv_std=0.013
+[grpo] training peak GPU memory = 19.97 GB  (G=4, batch=4, rollouts/step=16)
+[grpo-eval] 50 done, running acc=0.240
+[grpo-eval] 100 done, running acc=0.260
+[grpo-eval] 150 done, running acc=0.267
+[grpo-eval] 200 done, running acc=0.275
+[grpo-eval] 250 done, running acc=0.308
+[grpo-eval] 300 done, running acc=0.330
+[grpo] gsm8k test exact=0.3300 (n=300)
+[grpo] peak GPU memory = 19.97 GB  (G=4, batch=4)

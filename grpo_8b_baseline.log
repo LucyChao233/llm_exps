@@ -1,0 +1,11 @@
+/home/yangzhichuan/miniconda3/lib/python3.13/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.1) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 61.03it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[eval] 50 done, running acc=0.920
+[eval] 100 done, running acc=0.900
+[eval] 150 done, running acc=0.913
+[eval] 200 done, running acc=0.915
+[eval] 250 done, running acc=0.920
+[eval] 300 done, running acc=0.923
+[baseline] gsm8k test exact=0.9233 (n=300)
