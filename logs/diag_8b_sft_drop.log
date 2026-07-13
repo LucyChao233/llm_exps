@@ -1,0 +1,48 @@
+/home/yangzhichuan/miniconda3/lib/python3.13/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.1) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+The tokenizer you are loading from 'results/out_8b_sft_full/model' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+loading base ...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:05<00:17,  5.90s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:37<00:42, 21.05s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [01:21<00:31, 31.71s/it]Loading checkpoint shards: 100%|██████████| 4/4 [02:29<00:00, 45.82s/it]Loading checkpoint shards: 100%|██████████| 4/4 [02:29<00:00, 37.35s/it]
+loading sft ...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 62.79it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[diag] 1/30 gold=18 base=18(✓) sft=18(✓) dash=Y
+[diag] 2/30 gold=3 base=3(✓) sft=3(✓) dash=Y
+[diag] 3/30 gold=70000 base=70000(✓) sft=65000(✗) dash=Y
+[diag] 4/30 gold=540 base=540(✓) sft=540(✓) dash=Y
+[diag] 5/30 gold=20 base=20(✓) sft=20(✓) dash=Y
+[diag] 6/30 gold=64 base=64(✓) sft=64(✓) dash=Y
+[diag] 7/30 gold=260 base=260(✓) sft=260(✓) dash=Y
+[diag] 8/30 gold=160 base=(✗) sft=180(✗) dash=Y
+[diag] 9/30 gold=45 base=4(✗) sft=20(✗) dash=Y
+[diag] 10/30 gold=460 base=460(✓) sft=460(✓) dash=Y
+[diag] 11/30 gold=366 base=366(✓) sft=366(✓) dash=Y
+[diag] 12/30 gold=694 base=694(✓) sft=694(✓) dash=Y
+[diag] 13/30 gold=13 base=13(✓) sft=12(✗) dash=Y
+[diag] 14/30 gold=18 base=18(✓) sft=40.5(✗) dash=Y
+[diag] 15/30 gold=60 base=60(✓) sft=60(✓) dash=Y
+[diag] 16/30 gold=125 base=125(✓) sft=125(✓) dash=Y
+[diag] 17/30 gold=230 base=(✗) sft=230(✓) dash=Y
+[diag] 18/30 gold=57500 base=57500(✓) sft=57500(✓) dash=Y
+[diag] 19/30 gold=7 base=7(✓) sft=7(✓) dash=Y
+[diag] 20/30 gold=6 base=6(✓) sft=6(✓) dash=Y
+[diag] 21/30 gold=15 base=15(✓) sft=44(✗) dash=Y
+[diag] 22/30 gold=14 base=14(✓) sft=14(✓) dash=Y
+[diag] 23/30 gold=7 base=7(✓) sft=7(✓) dash=Y
+[diag] 24/30 gold=8 base=8(✓) sft=8(✓) dash=Y
+[diag] 25/30 gold=26 base=26.00(✓) sft=26(✓) dash=Y
+[diag] 26/30 gold=2 base=2(✓) sft=2(✓) dash=Y
+[diag] 27/30 gold=243 base=243.00(✓) sft=243(✓) dash=Y
+[diag] 28/30 gold=16 base=16.00(✓) sft=16(✓) dash=Y
+[diag] 29/30 gold=25 base=25(✓) sft=25(✓) dash=Y
+[diag] 30/30 gold=104 base=104(✓) sft=104(✓) dash=Y
+
+=== 分桶 (N=30) ===
+  both_ok   : 23
+  base_only : 4
+  sft_only  : 1
+  both_bad  : 2
+
+  base acc=0.900  sft acc=0.800
+  -> sft 在 4 题上从 base 答对退化成答错 (base_only)
+  detail -> results/diag_8b_sft_drop/diag.json

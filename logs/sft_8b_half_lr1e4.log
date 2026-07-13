@@ -1,0 +1,29 @@
+/home/yangzhichuan/miniconda3/lib/python3.13/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.1) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 52.22it/s]
+[train] mode=full epochs=1 bs=4 lr=0.0001 steps/epoch=935
+=== epoch 1/1 ===
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+  step 0 loss 1.1591
+  step 50 loss 0.5841
+  step 100 loss 1.5193
+  step 150 loss 0.7199
+  step 200 loss 0.6339
+  step 250 loss 0.5040
+  step 300 loss 1.0502
+  step 350 loss 0.4753
+  step 400 loss 0.5967
+  step 450 loss 0.5056
+  step 500 loss 0.5135
+  step 550 loss 0.6296
+  step 600 loss 0.3676
+  step 650 loss 0.6016
+  step 700 loss 0.3935
+  step 750 loss 0.5367
+  step 800 loss 0.3649
+  step 850 loss 0.4277
+  step 900 loss 0.4528
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[eval] 50 done, running acc=0.360
+[eval] 100 done, running acc=0.410
+[eval] 150 done, running acc=0.447

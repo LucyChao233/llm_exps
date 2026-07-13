@@ -1,0 +1,12 @@
+/home/yangzhichuan/miniconda3/lib/python3.13/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.1) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+The tokenizer you are loading from 'results/out_8b_sft_full/model' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:36<01:50, 36.70s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:45<00:40, 20.38s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:54<00:15, 15.12s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:57<00:00, 10.17s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:58<00:00, 14.54s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[eval] 50 done, running acc=0.840
+[eval] 100 done, running acc=0.860
+[eval] 150 done, running acc=0.853
+[eval] 200 done, running acc=0.840
+[eval] 250 done, running acc=0.852
+[eval] 300 done, running acc=0.857
+[baseline] gsm8k test exact=0.8567 (n=300)

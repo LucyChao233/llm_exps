@@ -22,6 +22,7 @@ qwen_math_exp/
 │   ├── run_8b_grpo_redo.sh   #   8B GRPO 两阶段重跑（已修复 eval 崩溃）
 │   ├── diag_prompt.py        #   诊断：SFT 训练/eval prompt 格式一致性
 │   ├── test_eval_fix.py      #   eval 修复验证
+│   ├── diag_8b_sft_drop.py   #   诊断 8B SFT 掉点（base vs sft 逐题对比）
 │   ├── gen_final_report.py   #   生成 EXPERIMENT_REPORT 与全部图表
 │   ├── gen_report_gsm8k.py / gen_report_groupsize.py / gen_report_qwen.py
 │   └── gen_html_compare.py / gen_html_compare2.py
@@ -130,24 +131,29 @@ python scripts/gen_final_report.py
 
 ### 8B（Qwen3-VL-8B-Instruct，GSM8K n=300）
 
-| 方法 | GSM8K 准确率 |
-|---|:---:|
-| Baseline（base，零样本） | **92.33%** |
-| SFT full（1 epoch） | 85.67% |
-| GRPO-from-SFT | 85.33% |
-| GRPO-from-base | **92.67%** |
+| 方法 | 配置 | GSM8K | 相对零样本 |
+|---|---|:---:|:---:|
+| Baseline（零样本） | — | **92.33%** | — |
+| SFT full | lr=1e-5, 1ep | 85.67% | ↓ 6.7 |
+| SFT full（温和） | lr=2e-6, 1ep | 87.33% | ↓ 5.0 |
+| SFT（激进） | lr=1e-4, 0.5ep | ~45%\* | ↓ ~47（打崩） |
+| GRPO-from-SFT | — | 85.33% | ↓ 7.0 |
+| GRPO-from-base | — | **92.67%** | ↑ 0.3 |
 
-> 8B 是强模型，零样本已 92.33%。SFT-full / GRPO-from-SFT 掉点（~85%），
-> 疑似由「生成截断 + 答案提取器脆弱」与「GRPO reward 对 `####` 格式硬依赖」导致；
-> 而 **GRPO-from-base 反而升到 92.67%**（略高于零样本），说明从 base 直接 RL 能小幅逼近/越过零样本天花板，
-> 修复方案见 `reports/EXPERIMENT_REPORT.md` 遗留问题，待验证。
+> \* lr=1e-4 跑出 150 题后评测被手动中止，running acc≈0.45，属灾难性退化，仅作负对照。
+
+> 8B 是强模型，零样本已 92.33%。**已确诊 SFT 掉点不是评测 artifact**：
+> （1）`max_new_tokens` 512→2048 复评，85.67% 纹丝不动，排除截断/提取器误取；
+> （2）30 题逐条诊断（`results/diag_8b_sft_drop/`）显示 SFT 错题都带 `####`、子算式也算对，但**整体解题思路跑偏**（自信地走错路）。
+> 本质是 **SFT 把强模型往 GSM8K 风格分布上拉偏**，且**剂量依赖**——lr 越低伤得越轻（2e-6→87.33%），lr 过高直接摧毁能力（1e-4→~45%）。
+> GRPO-from-base 只奖励答案对、不塞模板，故保住 **92.67%**（略超零样本）。
 
 ---
 
 ## 已知问题 / 后续
 
-- **8B SFT/GRPO 掉点**：初步诊断（1）SFT 后生成更长，`max_new_tokens=512` 截断使 `####` 出不来；
-  （2）`extract_num` 无 `####` 时回退取「最后一个数字」易误取推理链中间值；（3）GRPO reward
-  硬依赖 `####` 格式，base 采样极少输出该格式导致 `dead`、学不动。待修。
+- **8B SFT 掉点已确诊（非截断/提取器问题）**：`max_new_tokens` 512→2048 复评不变 + 30 题诊断显示格式正常、子算式正确但思路跑偏，
+  确认是 **SFT 把强模型分布往 GSM8K 风格拉偏**，且剂量依赖（lr=2e-6→87.33%，lr=1e-4 0.5ep→~45% 打崩）。
+  GRPO-from-base 保住 92.67%。证据见 `results/diag_8b_sft_drop/`、`out_8b_sft_full_eval2048/`、`out_8b_sft_full_lr2e6/`。
 - **8B GRPO-from-base（PhaseB）** 已完成：GSM8K 92.67%（n=300），结果已入库（`results/out_8b_grpo_base/result.json`）。
 - 提交作者邮箱为占位（`yangzhichuan@users.noreply.github.com`），可在 GitHub 修改或本地 `git commit --amend --author`。
