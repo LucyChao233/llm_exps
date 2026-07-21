@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALFWorld SFT 分析报告</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; margin: 0; padding: 20px; background: #f0f2f5; color: #333; }
+h1 { text-align: center; color: #1a1a2e; font-size: 26px; margin-bottom: 8px; }
+h2 { color: #1a1a2e; border-bottom: 3px solid #4a90d9; padding-bottom: 8px; margin-top: 40px; }
+h3 { color: #4a90d9; margin: 20px 0 12px; }
+.subtitle { text-align: center; color: #888; font-size: 13px; margin-bottom: 30px; }
+.stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 20px 0; }
+.stat-card { background: white; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); text-align: center; }
+.stat-card .value { font-size: 22px; font-weight: 700; }
+.stat-card .value.base { color: #e74c3c; }
+.stat-card .value.sft { color: #27ae60; }
+.stat-card .value.delta { color: #4a90d9; }
+.stat-card .label { font-size: 11px; color: #888; margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+th { background: #4a90d9; color: white; padding: 12px; text-align: center; font-size: 13px; }
+td { padding: 10px 12px; text-align: center; font-size: 13px; border-bottom: 1px solid #eee; }
+tr:hover td { background: #f8f9fa; }
+td.left { text-align: left; }
+.metric-section { background: white; border-radius: 10px; margin: 20px 0; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.metric-title { font-size: 16px; font-weight: 700; color: #1a1a2e; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #f0f0f0; }
+.case { margin: 12px 0; padding: 14px; border-radius: 8px; border: 1px solid #e0e0e0; }
+.case.match { border-left: 4px solid #27ae60; background: #f9fdf9; }
+.case.nomatch { border-left: 4px solid #e74c3c; background: #fef9f9; }
+.case-header { display: flex; gap: 8px; margin-bottom: 8px; font-size: 12px; }
+.case-badge { padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+.case-badge.base { background: #fadbd8; color: #c0392b; }
+.case-badge.sft { background: #d4efdf; color: #1e8449; }
+.case-badge.gt { background: #d4e0ff; color: #2c5282; }
+.case-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+.case-label { font-size: 11px; color: #888; font-weight: 600; margin-bottom: 2px; }
+.case-text { font-size: 12px; color: #333; line-height: 1.4; background: #fafafa; padding: 8px; border-radius: 4px; max-height: 80px; overflow-y: auto; }
+.summary-box { background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-radius: 10px; padding: 20px; margin: 20px 0; }
+.summary-box h3 { color: white; margin: 0 0 12px 0; }
+.summary-box ul { margin: 0; padding-left: 20px; line-height: 1.8; }
+</style>
+</head>
+<body>
+<h1>ALFWorld SFT 分析报告</h1>
+<div class="subtitle">模型: Qwen3-8B | 数据集: ALFWorld (11364 samples SFT) | 评估: 100 test samples</div>
+
+<div class="summary-box">
+<h3>核心结论</h3>
+<ul>
+<li>原始 Qwen3-8B 在 ALFWorld 上已有基础理解（全文模糊匹配 87%），但<b>完全不会输出 <code>&lt;action&gt;</code> 标签格式</b></li>
+<li>SFT 的主要贡献：<b>教会模型结构化输出</b>（<code>&lt;action&gt;</code> 标签从 0% 提升到 100%），同时提升动作精准度（+16%）</li>
+<li>精确匹配低（4%）是因为 ALFWorld action 是自然语言长文本，逐字复现极难，不是模型能力问题</li>
+</ul>
+</div>
+
+<h2>指标总览</h2>
+<table>
+<tr><th>指标</th><th>原始模型</th><th>SFT微调后</th><th>提升</th></tr>
+<tr><td class="left">输出含<action>标签</td><td style="color:#e74c3c;font-weight:600">0.0%</td><td style="color:#27ae60;font-weight:600">100.0%</td><td style="color:#4a90d9;font-weight:600">+100.0%</td></tr>
+<tr><td class="left">标签内精确匹配</td><td style="color:#e74c3c;font-weight:600">0.0%</td><td style="color:#27ae60;font-weight:600">4.0%</td><td style="color:#4a90d9;font-weight:600">+4.0%</td></tr>
+<tr><td class="left">标签内模糊匹配(>=50%)</td><td style="color:#e74c3c;font-weight:600">0.0%</td><td style="color:#27ae60;font-weight:600">74.0%</td><td style="color:#4a90d9;font-weight:600">+74.0%</td></tr>
+<tr><td class="left">全文模糊匹配(不看格式)</td><td style="color:#e74c3c;font-weight:600">87.0%</td><td style="color:#27ae60;font-weight:600">100.0%</td><td style="color:#4a90d9;font-weight:600">+13.0%</td></tr>
+<tr><td class="left">生成文本vs标准action</td><td style="color:#e74c3c;font-weight:600">70.0%</td><td style="color:#27ae60;font-weight:600">86.0%</td><td style="color:#4a90d9;font-weight:600">+16.0%</td></tr>
+</table>
+<div class="metric-section"><div class="metric-title">输出含<action>标签</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><div class="case-label">原始模型 - 匹配 (0/100)</div><div class="case nomatch"><span class="case-badge base">✗ Base</span> <span style="font-size:11px">Sample #0</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 拿起最上层架子上的卡片。</div><div style="font-size:11px;color:#c0392b;margin-top:2px">Gen: <think>
+Okay, let's see. The task is to move two cards to the table between the beds. The current st</div></div>
+<div class="case nomatch"><span class="case-badge base">✗ Base</span> <span style="font-size:11px">Sample #1</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 转身向前走，然后左转，面对两张床之间的桌子。</div><div style="font-size:11px;color:#c0392b;margin-top:2px">Gen: <think>
+Okay, let's see. The task is to move two cards to the table between the beds. The current st</div></div>
+</div><div><div class="case-label">SFT模型 - 匹配 (100/100)</div><div class="case match"><span class="case-badge sft">✓ SFT</span> <span style="font-size:11px">Sample #0</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 拿起最上层架子上的卡片。</div><div style="font-size:11px;color:#27ae60;margin-top:2px">Gen: Pick up the card on the right from the shelves.</div></div>
+<div class="case match"><span class="case-badge sft">✓ SFT</span> <span style="font-size:11px">Sample #1</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 转身向前走，然后左转，面对两张床之间的桌子。</div><div style="font-size:11px;color:#27ae60;margin-top:2px">Gen: Turn around and walk to the table between the beds.</div></div>
+</div></div></div>
+<div class="metric-section"><div class="metric-title">标签内精确匹配</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><div class="case-label">原始模型 - 匹配 (0/100)</div><div class="case nomatch"><span class="case-badge base">✗ Base</span> <span style="font-size:11px">Sample #0</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 拿起最上层架子上的卡片。</div><div style="font-size:11px;color:#c0392b;margin-top:2px">Gen: <think>
+Okay, let's see. The task is to move two cards to the table between the beds. The current st</div></div>
+<div class="case nomatch"><span class="case-badge base">✗ Base</span> <span style="font-size:11px">Sample #1</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 转身向前走，然后左转，面对两张床之间的桌子。</div><div style="font-size:11px;color:#c0392b;margin-top:2px">Gen: <think>
+Okay, let's see. The task is to move two cards to the table between the beds. The current st</div></div>
+</div><div><div class="case-label">SFT模型 - 匹配 (4/100)</div><div class="case match"><span class="case-badge sft">✓ SFT</span> <span style="font-size:11px">Sample #4</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 拿起书桌上的卡片。</div><div style="font-size:11px;color:#27ae60;margin-top:2px">Gen: Pick up the card on the desk.</div></div>
+<div class="case match"><span class="case-badge sft">✓ SFT</span> <span style="font-size:11px">Sample #56</span><div style="font-size:11px;color:#666;margin-top:4px">GT: Chill the bowl in the fridge.</div><div style="font-size:11px;color:#27ae60;margin-top:2px">Gen: Chill the bowl in the fridge.</div></div>
+<div class="case nomatch"><span class="case-badge sft">✗ SFT</span> <span style="font-size:11px">Sample #0</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 拿起最上层架子上的卡片。</div><div style="font-size:11px;color:#c0392b;margin-top:2px">Gen: Pick up the card on the right from the shelves.</div></div>
+<div class="case nomatch"><span class="case-badge sft">✗ SFT</span> <span style="font-size:11px">Sample #1</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 转身向前走，然后左转，面对两张床之间的桌子。</div><div style="font-size:11px;color:#c0392b;margin-top:2px">Gen: Turn around and walk to the table between the beds.</div></div>
+</div></div></div>
+<div class="metric-section"><div class="metric-title">标签内模糊匹配(>=50%)</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><div class="case-label">原始模型 - 匹配 (0/100)</div><div class="case nomatch"><span class="case-badge base">✗ Base</span> <span style="font-size:11px">Sample #0</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 拿起最上层架子上的卡片。</div><div style="font-size:11px;color:#c0392b;margin-top:2px">Gen: <think>
+Okay, let's see. The task is to move two cards to the table between the beds. The current st</div></div>
+<div class="case nomatch"><span class="case-badge base">✗ Base</span> <span style="font-size:11px">Sample #1</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 转身向前走，然后左转，面对两张床之间的桌子。</div><div style="font-size:11px;color:#c0392b;margin-top:2px">Gen: <think>
+Okay, let's see. The task is to move two cards to the table between the beds. The current st</div></div>
+</div><div><div class="case-label">SFT模型 - 匹配 (74/100)</div><div class="case match"><span class="case-badge sft">✓ SFT</span> <span style="font-size:11px">Sample #0</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 拿起最上层架子上的卡片。</div><div style="font-size:11px;color:#27ae60;margin-top:2px">Gen: Pick up the card on the right from the shelves.</div></div>
+<div class="case match"><span class="case-badge sft">✓ SFT</span> <span style="font-size:11px">Sample #1</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 转身向前走，然后左转，面对两张床之间的桌子。</div><div style="font-size:11px;color:#27ae60;margin-top:2px">Gen: Turn around and walk to the table between the beds.</div></div>
+<div class="case nomatch"><span class="case-badge sft">✗ SFT</span> <span style="font-size:11px">Sample #9</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 把信用卡放到沙发中间，两个座位之间。</div><div style="font-size:11px;color:#c0392b;margin-top:2px">Gen: Place the credit card on the sofa to the right of the pillow.</div></div>
+<div class="case nomatch"><span class="case-badge sft">✗ SFT</span> <span style="font-size:11px">Sample #16</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 拿起放着铲子的盘子，然后关上冰箱门。</div><div style="font-size:11px;color:#c0392b;margin-top:2px">Gen: Take the plate from the fridge.</div></div>
+</div></div></div>
+<div class="metric-section"><div class="metric-title">全文模糊匹配(不看格式)</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><div class="case-label">原始模型 - 匹配 (87/100)</div><div class="case match"><span class="case-badge base">✓ Base</span> <span style="font-size:11px">Sample #0</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 拿起最上层架子上的卡片。</div><div style="font-size:11px;color:#27ae60;margin-top:2px">Gen: <think>
+Okay, let's see. The task is to move two cards to the table between the beds. The current st</div></div>
+<div class="case match"><span class="case-badge base">✓ Base</span> <span style="font-size:11px">Sample #1</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 转身向前走，然后左转，面对两张床之间的桌子。</div><div style="font-size:11px;color:#27ae60;margin-top:2px">Gen: <think>
+Okay, let's see. The task is to move two cards to the table between the beds. The current st</div></div>
+<div class="case nomatch"><span class="case-badge base">✗ Base</span> <span style="font-size:11px">Sample #3</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 转身向前走，在床尾左转，穿过房间面对书桌左侧。</div><div style="font-size:11px;color:#c0392b;margin-top:2px">Gen: <think>
+Okay, let's see. The task is to move two cards to the table between the beds. The current st</div></div>
+<div class="case nomatch"><span class="case-badge base">✗ Base</span> <span style="font-size:11px">Sample #5</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 转身绕过床尾，右转向前走，面对两张床之间的桌子。</div><div style="font-size:11px;color:#c0392b;margin-top:2px">Gen: <think>
+Okay, let's see. The task is to move two cards to the table between the beds. The current st</div></div>
+</div><div><div class="case-label">SFT模型 - 匹配 (100/100)</div><div class="case match"><span class="case-badge sft">✓ SFT</span> <span style="font-size:11px">Sample #0</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 拿起最上层架子上的卡片。</div><div style="font-size:11px;color:#27ae60;margin-top:2px">Gen: Pick up the card on the right from the shelves.</div></div>
+<div class="case match"><span class="case-badge sft">✓ SFT</span> <span style="font-size:11px">Sample #1</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 转身向前走，然后左转，面对两张床之间的桌子。</div><div style="font-size:11px;color:#27ae60;margin-top:2px">Gen: Turn around and walk to the table between the beds.</div></div>
+</div></div></div>
+<div class="metric-section"><div class="metric-title">生成文本vs标准action</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><div class="case-label">原始模型 - 匹配 (70/100)</div><div class="case match"><span class="case-badge base">✓ Base</span> <span style="font-size:11px">Sample #2</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 把卡片放到两张床之间的桌子上。</div><div style="font-size:11px;color:#27ae60;margin-top:2px">Gen: <think>
+Okay, let's see. The task is to move two cards to the table between the beds. The current st</div></div>
+<div class="case match"><span class="case-badge base">✓ Base</span> <span style="font-size:11px">Sample #7</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 从咖啡桌上拿起信用卡。</div><div style="font-size:11px;color:#27ae60;margin-top:2px">Gen: <think>
+Okay, let's see. The task is to move a credit card from the coffee table to the sofa. The cu</div></div>
+<div class="case nomatch"><span class="case-badge base">✗ Base</span> <span style="font-size:11px">Sample #0</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 拿起最上层架子上的卡片。</div><div style="font-size:11px;color:#c0392b;margin-top:2px">Gen: <think>
+Okay, let's see. The task is to move two cards to the table between the beds. The current st</div></div>
+<div class="case nomatch"><span class="case-badge base">✗ Base</span> <span style="font-size:11px">Sample #1</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 转身向前走，然后左转，面对两张床之间的桌子。</div><div style="font-size:11px;color:#c0392b;margin-top:2px">Gen: <think>
+Okay, let's see. The task is to move two cards to the table between the beds. The current st</div></div>
+</div><div><div class="case-label">SFT模型 - 匹配 (86/100)</div><div class="case match"><span class="case-badge sft">✓ SFT</span> <span style="font-size:11px">Sample #0</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 拿起最上层架子上的卡片。</div><div style="font-size:11px;color:#27ae60;margin-top:2px">Gen: Pick up the card on the right from the shelves.</div></div>
+<div class="case match"><span class="case-badge sft">✓ SFT</span> <span style="font-size:11px">Sample #1</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 转身向前走，然后左转，面对两张床之间的桌子。</div><div style="font-size:11px;color:#27ae60;margin-top:2px">Gen: Turn around and walk to the table between the beds.</div></div>
+<div class="case nomatch"><span class="case-badge sft">✗ SFT</span> <span style="font-size:11px">Sample #22</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 把洗好的肥皂放到水槽左边的柜子里。</div><div style="font-size:11px;color:#c0392b;margin-top:2px">Gen: Turn around, walk to the wall, turn to the right, walk to the sink.</div></div>
+<div class="case nomatch"><span class="case-badge sft">✗ SFT</span> <span style="font-size:11px">Sample #28</span><div style="font-size:11px;color:#666;margin-top:4px">GT: 拿起靠墙放在地板上的棒球棒。</div><div style="font-size:11px;color:#c0392b;margin-top:2px">Gen: Place the bat on the bed to the right of the other bat</div></div>
+</div></div></div>
+</body></html>

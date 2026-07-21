@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALFWorld SFT: 模型生成 vs 标准答案</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; margin: 0; padding: 20px; background: #f0f2f5; }
+h1 { color: #1a1a2e; border-bottom: 3px solid #4a90d9; padding-bottom: 12px; font-size: 22px; }
+.stats { display: flex; gap: 16px; margin: 20px 0; flex-wrap: wrap; }
+.stat-card { background: white; border-radius: 10px; padding: 18px 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center; min-width: 100px; }
+.stat-card .value { font-size: 30px; font-weight: 700; color: #4a90d9; }
+.stat-card .label { font-size: 12px; color: #888; margin-top: 4px; }
+.sample { background: white; border-radius: 10px; margin: 16px 0; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 5px solid #ccc; transition: transform 0.1s; }
+.sample:hover { transform: translateX(2px); }
+.sample.match { border-left-color: #27ae60; }
+.sample.nomatch { border-left-color: #e74c3c; }
+.sample-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.sample-id { font-weight: 600; color: #1a1a2e; font-size: 14px; }
+.badge { padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.badge.match { background: #d4efdf; color: #1e8449; }
+.badge.nomatch { background: #fadbd8; color: #c0392b; }
+.task { margin-bottom: 14px; padding: 12px 16px; background: #f0f4ff; border-radius: 8px; border: 1px solid #d4e0ff; }
+.task-title { font-size: 12px; color: #888; margin-bottom: 4px; }
+.task-zh { font-size: 16px; font-weight: 600; color: #1a1a2e; }
+.task-en { font-size: 12px; color: #999; margin-top: 4px; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.compare h4 { margin: 0 0 10px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
+.compare h4.gt { color: #27ae60; }
+.compare h4.gen { color: #e74c3c; }
+.compare .box { background: #fafafa; border-radius: 8px; padding: 14px; font-size: 13px; line-height: 1.6; border: 1px solid #eee; min-height: 40px; }
+.action-zh { font-size: 15px; font-weight: 600; color: #2c3e50; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed #e0e0e0; }
+.action-en { font-size: 12px; color: #888; }
+</style>
+</head>
+<body>
+<h1>ALFWorld SFT: 模型生成 vs 标准答案（中英对照）</h1>
+<div class="stats">
+<div class="stat-card"><div class="value">1</div><div class="label">精确匹配</div></div><div class="stat-card"><div class="value">2.0%</div><div class="label">准确率</div></div><div class="stat-card"><div class="value">50</div><div class="label">总样本数</div></div></div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #1</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把两张卡片移到两张床之间的桌子上。</div>
+    <div class="task-en">TO move two cards to the table between the beds.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">拿起最上层架子上的卡片。</div>
+        <div class="action-en">Pick up the card on the top shelf.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">从架子右边拿起卡片。</div>
+        <div class="action-en">Pick up the card on the right from the shelves.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #2</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把两张卡片移到两张床之间的桌子上。</div>
+    <div class="task-en">TO move two cards to the table between the beds.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">转身向前走，然后左转，面对两张床之间的桌子。</div>
+        <div class="action-en">Turn around and walk forward and then left to face the table between the two beds.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">转身走向两张床之间的桌子。</div>
+        <div class="action-en">Turn around and walk to the table between the beds.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #3</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把两张卡片移到两张床之间的桌子上。</div>
+    <div class="task-en">TO move two cards to the table between the beds.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">把卡片放到两张床之间的桌子上。</div>
+        <div class="action-en">Place the card on the table between the two beds.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">把卡片放到桌上。</div>
+        <div class="action-en">Put the card on the table.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #4</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把两张卡片移到两张床之间的桌子上。</div>
+    <div class="task-en">TO move two cards to the table between the beds.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">转身向前走，在床尾左转，穿过房间面对书桌左侧。</div>
+        <div class="action-en">Turn around and walk forward, then turn left at the foot of the bed and cross the room to face the left side of the desk.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">转身走到床尾的梳妆台。</div>
+        <div class="action-en">Turn around and walk to the dresser at the end of the bed.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample match">
+  <div class="sample-header">
+    <span class="sample-id">样本 #5</span>
+    <span class="badge match">✓ 完全一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把两张卡片移到两张床之间的桌子上。</div>
+    <div class="task-en">TO move two cards to the table between the beds.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">拿起书桌上的卡片。</div>
+        <div class="action-en">Pick up the card on the desk.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">拿起书桌上的卡片。</div>
+        <div class="action-en">Pick up the card on the desk.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #6</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把两张卡片移到两张床之间的桌子上。</div>
+    <div class="task-en">TO move two cards to the table between the beds.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">转身绕过床尾，右转向前走，面对两张床之间的桌子。</div>
+        <div class="action-en">Turn around and walk around the foot of the bed and turn right and walk forward to face the table between the beds.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">转身走向两张床之间的桌子。</div>
+        <div class="action-en">Turn around and walk to the table between the beds.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #7</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把两张卡片移到两张床之间的桌子上。</div>
+    <div class="task-en">TO move two cards to the table between the beds.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">把卡片放到桌上，和其他卡片放在一起。</div>
+        <div class="action-en">Place the card on the table with the other card.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">把卡片放到两张床之间的桌子上。</div>
+        <div class="action-en">Place the card on the table between the beds.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #8</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把信用卡从咖啡桌移到沙发上。</div>
+    <div class="task-en">Move a credit card from a coffee table to a sofa.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">从咖啡桌上拿起信用卡。</div>
+        <div class="action-en">Pick up the credit card from the coffee table.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">从咖啡桌上拿起蓝色信用卡。</div>
+        <div class="action-en">Pick up the blue credit card from the coffee table.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #9</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把信用卡从咖啡桌移到沙发上。</div>
+    <div class="task-en">Move a credit card from a coffee table to a sofa.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">右转，走到沙发中间。</div>
+        <div class="action-en">Turn right and walk to the center of the sofa.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">转身走向沙发。</div>
+        <div class="action-en">Turn around and walk to the sofa.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #10</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把信用卡从咖啡桌移到沙发上。</div>
+    <div class="task-en">Move a credit card from a coffee table to a sofa.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">把信用卡放到沙发中间，两个座位之间。</div>
+        <div class="action-en">Put the credit card on the sofa, in the center between the two seats.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">把信用卡放到沙发上，在枕头右边。</div>
+        <div class="action-en">Place the credit card on the sofa to the right of the pillow.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #11</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">在灯光下查看奖杯。</div>
+    <div class="task-en">View a trophy by the light of a lamp.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">拿起柜子上的奖杯。</div>
+        <div class="action-en">Pick up the award on the cabinet.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">从柜子里拿起奖杯。</div>
+        <div class="action-en">Pick up the trophy from the cabinet.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #12</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">在灯光下查看奖杯。</div>
+    <div class="task-en">View a trophy by the light of a lamp.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">转身向前走，然后右转，走到房间最右边的角落。</div>
+        <div class="action-en">Turn around and walk forward and then right, and go to the far right corner of the room.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">转身走到书桌左边的灯旁。</div>
+        <div class="action-en">Turn around and walk to the lamp on the left of the desk.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #13</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">在灯光下查看奖杯。</div>
+    <div class="task-en">View a trophy by the light of a lamp.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">打开台灯。</div>
+        <div class="action-en">Turn on the lamp.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">拿起桌上的奖杯。</div>
+        <div class="action-en">Pick up the trophy on the table.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #14</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把放着铲子的盘子放到木桌上。</div>
+    <div class="task-en">Put a plate with a spatula on it on the wooden table.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">从台面上拿起铲子。</div>
+        <div class="action-en">Pick up the spatula off of the counter.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">把铲子放到离台面边缘最近的那个盘子上。</div>
+        <div class="action-en">Put the spatula on the plate that is closest to the edge of the counter.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #15</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把放着铲子的盘子放到木桌上。</div>
+    <div class="task-en">Put a plate with a spatula on it on the wooden table.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">转身向前走，左转，走到冰箱前。</div>
+        <div class="action-en">Turn around and walk forward, then turn left and walk up to the fridge.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">转身走到水槽旁的台面。</div>
+        <div class="action-en">Turn around and walk to the counter by the sink.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #16</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把放着铲子的盘子放到木桌上。</div>
+    <div class="task-en">Put a plate with a spatula on it on the wooden table.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">打开冰箱门，把铲子放到盘子上。</div>
+        <div class="action-en">Open the fridge door and put the spatula on the plate.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">打开右下方的柜门，拿出铲子，然后关上门。</div>
+        <div class="action-en">Open the bottom right cabinet door and take the spatula out, then close the door.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #17</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把放着铲子的盘子放到木桌上。</div>
+    <div class="task-en">Put a plate with a spatula on it on the wooden table.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">拿起放着铲子的盘子，然后关上冰箱门。</div>
+        <div class="action-en">Pick up the plate with the spatula on it then close the fridge door.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">从冰箱里拿出盘子。</div>
+        <div class="action-en">Take the plate from the fridge.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #18</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把放着铲子的盘子放到木桌上。</div>
+    <div class="task-en">Put a plate with a spatula on it on the wooden table.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">右转，走向圆形木桌。</div>
+        <div class="action-en">Turn right and walk over to the round wooden table.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">转身走向右边的木桌。</div>
+        <div class="action-en">Turn around and walk to the wooden table on the right.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #19</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把放着铲子的盘子放到木桌上。</div>
+    <div class="task-en">Put a plate with a spatula on it on the wooden table.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">把放着铲子的盘子放到木桌上，在咖啡机左边。</div>
+        <div class="action-en">Put the plate with the spatula on it on the wooden table to the left of the coffee machine.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">把盘子放到桌上，在银色碗的右边、酒瓶的前面。</div>
+        <div class="action-en">Put the plate down on the table to the right of the silver bowl and in front of the wine bottle.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #20</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把洗好的肥皂放进水槽左边的柜子里。</div>
+    <div class="task-en">Put a washed soap in the cabinet left of the sink.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">拿起水槽右边的肥皂。</div>
+        <div class="action-en">Pick up the soap, right of the sink.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">拿起水槽里的肥皂。</div>
+        <div class="action-en">Pick up the soap in the sink.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #21</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把洗好的肥皂放进水槽左边的柜子里。</div>
+    <div class="task-en">Put a washed soap in the cabinet left of the sink.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">把肥皂拿到水槽左侧。</div>
+        <div class="action-en">Bring the soap to the left side of the sink.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">转身，走向水槽。</div>
+        <div class="action-en">Turn around, go to the sink.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #22</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把洗好的肥皂放进水槽左边的柜子里。</div>
+    <div class="task-en">Put a washed soap in the cabinet left of the sink.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">在水槽里用水清洗肥皂。</div>
+        <div class="action-en">Wash the soap in the sink with water.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">在水槽里清洗肥皂。</div>
+        <div class="action-en">Wash the soap in the sink.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #23</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把洗好的肥皂放进水槽左边的柜子里。</div>
+    <div class="task-en">Put a washed soap in the cabinet left of the sink.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">把洗好的肥皂放到水槽左边的柜子里。</div>
+        <div class="action-en">Bring the washed soap to the cabinet left of the sink.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">转身走到墙边，右转，走到水槽。</div>
+        <div class="action-en">Turn around, walk to the wall, turn to the right, walk to the sink.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #24</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把洗好的肥皂放进水槽左边的柜子里。</div>
+    <div class="task-en">Put a washed soap in the cabinet left of the sink.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">把肥皂放进水槽左下方的柜子里。</div>
+        <div class="action-en">Put the soap in the the lower cabinet, left of the sink.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">把肥皂放进柜子。</div>
+        <div class="action-en">Put the soap in the cabinet.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #25</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把棒球棒放到床上。</div>
+    <div class="task-en">Place baseball bats on a bed</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">拿起房间角落里的棒球棒。</div>
+        <div class="action-en">Grab the baseball bat that's in the corner of the room</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">从地板上拿起棒球棒。</div>
+        <div class="action-en">Pick up the baseball bat from the floor</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #26</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把棒球棒放到床上。</div>
+    <div class="task-en">Place baseball bats on a bed</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">转身朝床走去。</div>
+        <div class="action-en">Turn around and head to the bed</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">转身走到床的右边。</div>
+        <div class="action-en">Turn around and walk to the right side of the bed</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #27</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把棒球棒放到床上。</div>
+    <div class="task-en">Place baseball bats on a bed</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">把棒球棒放到床上那台笔记本电脑的前面。</div>
+        <div class="action-en">Place the bat in front of the laptop on the bed</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">把棒球棒放到床上。</div>
+        <div class="action-en">Place the bat on the bed</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #28</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把棒球棒放到床上。</div>
+    <div class="task-en">Place baseball bats on a bed</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">向右转，走向墙壁。</div>
+        <div class="action-en">Turn to your right and head to the wall</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">右转，走到门边的小梳妆台。</div>
+        <div class="action-en">Turn right and go to the small dresser by the door</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #29</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把棒球棒放到床上。</div>
+    <div class="task-en">Place baseball bats on a bed</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">拿起靠墙放在地板上的棒球棒。</div>
+        <div class="action-en">Grab the baseball bat that is on the floor near the wall</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">把棒球棒放到床上，在另一根棒球棒的右边。</div>
+        <div class="action-en">Place the bat on the bed to the right of the other bat</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #30</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把棒球棒放到床上。</div>
+    <div class="task-en">Place baseball bats on a bed</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">转身朝床走去。</div>
+        <div class="action-en">Turn around and head to the bed</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">转身走到房间角落的黑色小桌子。</div>
+        <div class="action-en">Turn around and walk to the small black table in the corner of the room</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #31</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把棒球棒放到床上。</div>
+    <div class="task-en">Place baseball bats on a bed</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">把棒球棒放到床上那本书的前面。</div>
+        <div class="action-en">Place the bat in front of the book on the bed</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">把棒球棒放到床上。</div>
+        <div class="action-en">Place the bat on the bed</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #32</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把蓝色花瓶放进保险柜。</div>
+    <div class="task-en">Put a blue vase in a safe.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">从架子上拿起蓝色花瓶。</div>
+        <div class="action-en">Pick up the blue vase from the shelf.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">拿起白色架子上的蓝色花瓶。</div>
+        <div class="action-en">Pick up the blue vase on the white shelf.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #33</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把蓝色花瓶放进保险柜。</div>
+    <div class="task-en">Put a blue vase in a safe.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">把花瓶放到地上的白色保险柜里。</div>
+        <div class="action-en">Bring the vase to the white safe on the ground.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">转身走向地上的保险柜。</div>
+        <div class="action-en">Turn around and go to the safe on the floor.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #34</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把蓝色花瓶放进保险柜。</div>
+    <div class="task-en">Put a blue vase in a safe.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">把花瓶放进地上的保险柜里。</div>
+        <div class="action-en">Put the vase in the safe on the ground.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">把花瓶放进保险柜。</div>
+        <div class="action-en">Put the vase in the safe.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #35</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把冷却好的碗放进柜子里。</div>
+    <div class="task-en">Put in the chilled bowl inside the cabinet</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">从炉子上方的柜子里拿出碗。</div>
+        <div class="action-en">Get the bowl in the cabinet right above the stove</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">打开炉子上方的柜子，拿出碗，然后关上门。</div>
+        <div class="action-en">Open the cabinet above the stove and get out the bowl then close the door</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #36</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把冷却好的碗放进柜子里。</div>
+    <div class="task-en">Put in the chilled bowl inside the cabinet</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">向左转，直走，再左转，面对冰箱。</div>
+        <div class="action-en">Turn to your left then walk straight turn left face the fridge</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">向右转，走向冰箱。</div>
+        <div class="action-en">Turn to your right and go to the fridge</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #37</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把冷却好的碗放进柜子里。</div>
+    <div class="task-en">Put in the chilled bowl inside the cabinet</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">打开冰箱，把碗放进去，等几秒后拿出来，关上冰箱。</div>
+        <div class="action-en">Open the fridge put in the bowl wait a seconds then pick it up and close the fridge</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">打开冰箱，把碗放进去，然后关上冰箱。</div>
+        <div class="action-en">Open the fridge put in the bowl then close the fridge</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #38</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把冷却好的碗放进柜子里。</div>
+    <div class="task-en">Put in the chilled bowl inside the cabinet</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">向右转，走向冰箱旁边的柜子。</div>
+        <div class="action-en">Turn to your right and head to the cabinet beside the fridge</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">右转，走向微波炉上方的柜子。</div>
+        <div class="action-en">Turn right then head to the cabinet above the microwave</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #39</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">把冷却好的碗放进柜子里。</div>
+    <div class="task-en">Put in the chilled bowl inside the cabinet</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">把碗放进冰箱旁边的柜子里。</div>
+        <div class="action-en">Put in the bowl inside the cabinet beside the fridge</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">打开柜子，拿出碗。</div>
+        <div class="action-en">Open the cabinet and take out the bowl</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #40</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">洗一块肥皂然后放到浴室台面上。</div>
+    <div class="task-en">Wash a bar of soap and put it on the bathroom counter</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">打开水槽下方最右边的柜门，取出一块粉色肥皂。</div>
+        <div class="action-en">Open the door on the far right under the sink and take out a pink bar of soap</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">拿起台面右侧的肥皂。</div>
+        <div class="action-en">Pick up the bar of soap on the right side of the counter</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #41</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">洗一块肥皂然后放到浴室台面上。</div>
+    <div class="task-en">Wash a bar of soap and put it on the bathroom counter</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">向左走到水槽旁</div>
+        <div class="action-en">Move left to the sink</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">转身走向水槽。</div>
+        <div class="action-en">Turn around and go to the sink</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #42</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">洗一块肥皂然后放到浴室台面上。</div>
+    <div class="task-en">Wash a bar of soap and put it on the bathroom counter</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">把肥皂放进水槽，打开水龙头。然后关水，取出肥皂。</div>
+        <div class="action-en">Put the soap in the sink and turn on the water. Then turn the water off and remove the soap.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">把肥皂放进水槽，洗干净，再拿出来。</div>
+        <div class="action-en">Put the soap in the sink, wash it, and pick it up</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #43</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">洗一块肥皂然后放到浴室台面上。</div>
+    <div class="task-en">Wash a bar of soap and put it on the bathroom counter</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">右转，走到台面最右边。</div>
+        <div class="action-en">Turn right and go to the far right side of the counter</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">转身走向台面。</div>
+        <div class="action-en">Turn around and go to the counter</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #44</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">洗一块肥皂然后放到浴室台面上。</div>
+    <div class="task-en">Wash a bar of soap and put it on the bathroom counter</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">把肥皂放到台面边缘，在另一块肥皂前面。</div>
+        <div class="action-en">Place the soap near the edge of the counter in front of the other bar of soap</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">把肥皂放到台面上。</div>
+        <div class="action-en">Place the soap on the counter</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #45</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">拿起一本书，开灯准备阅读。</div>
+    <div class="task-en">Pick up a book and light the room to read</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">拿起书上那本浅蓝色的书。</div>
+        <div class="action-en">pick up the light blue book on the book</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">拿起床上的书。</div>
+        <div class="action-en">pick up the book on the bed</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #46</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">拿起一本书，开灯准备阅读。</div>
+    <div class="task-en">Pick up a book and light the room to read</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">朝有黑椅子的那面墙走，然后右转，直到到达床左边的床头柜。</div>
+        <div class="action-en">go towards the wall with the black chairs, then turn right until you get to the night stand on the left side of the bed</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">打开房间角落的灯。</div>
+        <div class="action-en">turn on the light in the corner of the room</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #47</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">拿起一本书，开灯准备阅读。</div>
+    <div class="task-en">Pick up a book and light the room to read</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">打开床头柜上的台灯。</div>
+        <div class="action-en">turn on the lamp on the night stand</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">从床头柜上拿起书。</div>
+        <div class="action-en">pick up the book from the night stand</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #48</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">冲洗番茄然后放进微波炉。</div>
+    <div class="task-en">Rinse off the tomato and put the tomato in the microwave.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">拿起玻璃后面的番茄。</div>
+        <div class="action-en">Pick up the tomato behind the glass.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">拿起台面上的番茄。</div>
+        <div class="action-en">Pick up the tomato on the counter.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #49</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">冲洗番茄然后放进微波炉。</div>
+    <div class="task-en">Rinse off the tomato and put the tomato in the microwave.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">右转，向前走到水槽。</div>
+        <div class="action-en">Turn right and walk to the sink ahead.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">转身走到右边的水槽。</div>
+        <div class="action-en">Turn around and walk to the sink on the right.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sample nomatch">
+  <div class="sample-header">
+    <span class="sample-id">样本 #50</span>
+    <span class="badge nomatch">✗ 不一致</span>
+  </div>
+  <div class="task">
+    <div class="task-title">🎯 任务目标</div>
+    <div class="task-zh">冲洗番茄然后放进微波炉。</div>
+    <div class="task-en">Rinse off the tomato and put the tomato in the microwave.</div>
+  </div>
+  <div class="compare">
+    <div>
+      <h4 class="gt">✅ 标准答案</h4>
+      <div class="box">
+        <div class="action-zh">把番茄放进水槽，用水冲洗干净，再从水槽里拿出来。</div>
+        <div class="action-en">Put the tomato inside of the sink, use water to rinse off the tomato, pick up the tomato from the sink.</div>
+      </div>
+    </div>
+    <div>
+      <h4 class="gen">🤖 模型生成</h4>
+      <div class="box">
+        <div class="action-zh">把番茄放进水槽，用水冲洗，再拿起番茄。</div>
+        <div class="action-en">Place the tomato in the sink, rinse off the tomato with water, pick up the tomato.</div>
+      </div>
+    </div>
+  </div>
+</div></body></html>
