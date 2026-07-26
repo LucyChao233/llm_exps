@@ -1,0 +1,10 @@
+{
+  "metrics": {
+    "relaxed_accuracy": 0.668,
+    "n": 500
+  },
+  "config": {
+    "model": "/data2/yangzhichuan_workdir/small_workdir/Qwen3-VL-8B-Instruct",
+    "eval_samples": 500
+  }
+}

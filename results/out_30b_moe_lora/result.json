@@ -1,0 +1,13 @@
+{
+  "metrics": {
+    "exact_match": 0.8566666666666667,
+    "n": 300
+  },
+  "config": {
+    "model": "/data2/public_model/Qwen3-30B-A3B-Instruct-2507",
+    "adapter": "results/out_30b_moe_lora/lora_adapter",
+    "eval_samples": 300,
+    "gen_eval": 512,
+    "batch": 1
+  }
+}

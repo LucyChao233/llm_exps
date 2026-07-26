@@ -1,0 +1,13 @@
+{
+  "metrics": {
+    "hellaswag/validation": {
+      "accuracy": 0.25333333333333335,
+      "n": 300
+    }
+  },
+  "config": {
+    "model": "/data2/yangzhichuan_workdir/small_workdir/Qwen3.5-4B",
+    "dataset": "hellaswag",
+    "eval_samples": 300
+  }
+}

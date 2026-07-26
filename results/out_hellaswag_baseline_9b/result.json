@@ -1,0 +1,13 @@
+{
+  "metrics": {
+    "hellaswag/validation": {
+      "accuracy": 0.23,
+      "n": 300
+    }
+  },
+  "config": {
+    "model": "/data2/rec/vlm/Qwen3.5-9B",
+    "dataset": "hellaswag",
+    "eval_samples": 300
+  }
+}
