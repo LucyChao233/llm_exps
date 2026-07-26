@@ -1,0 +1,7 @@
+{
+  "raw": 0.25,
+  "direct": 0.38,
+  "think_then_answer": 0.23,
+  "cot": 0.2,
+  "fewshot": 0.24
+}
