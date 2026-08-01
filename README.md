@@ -1,10 +1,11 @@
 # LLM 实验仓库
 
-本仓库包含四类实验：
+本仓库包含五类实验：
 1. **GSM8K 数学推理**（SFT / GRPO）— 探究 loss 模式与 group-size 对数学能力的影响
 2. **ChartQA 视觉问答** — VL 模型 SFT 前后的图表理解能力
 3. **Qwen3.5 推理数据集 SFT** — ARC + HellaSwag 上的 SFT 与 Prompt 优化
 4. **Agent RL（verl-agent）**— 在交互式环境中用 RL 训练 LLM Agent
+5. **Emotion Classification** — GoEmotions 多标签情绪分类，7 种长尾策略对比
 
 ---
 
@@ -13,6 +14,11 @@
 ```
 ├── README.md                    # 本文件
 ├── qwen_math_exp/               # 数学推理 + 推理数据集实验
+├── emotion_project/             # 情绪分类实验（GoEmotions 多标签）
+│   ├── README.md                # 详细说明 + 图表
+│   ├── fig_all_7_methods.png    # 7 方法全量对比图
+│   ├── fig_cw_vs_noweights.png  # Class Weights vs No Weights
+│   └── ...
 ├── verl_agent_exps/             # verl-agent Agent RL 实验
 │   ├── TROUBLESHOOTING.md       # 踩坑记录（10 个关键问题与解决方案）
 │   ├── sft_analysis_report.html # SFT 分析报告
@@ -126,6 +132,21 @@ Qwen3.5 是推理增强模型（thinking mode），零样本多选题 ≈ 随机
 | 全文模糊匹配 | 87% | 100% |
 
 > SFT 3 epochs，loss 2.99→0.17。详细见 `verl_agent_exps/sft_analysis_report.html`。
+
+---
+
+## 实验五：Emotion Classification（情绪分类）
+
+在 **GoEmotions**（28 类多标签，43k 样本）上用 **RoBERTa-base** 系统对比 7 种长尾策略。
+
+| 方法 | Micro-F1 | Macro-F1 | 备注 |
+|---|---|---|---|
+| Focal Loss + 阈值 | 0.598 | **0.533** | 不改数据，最均衡 |
+| Sampling + 阈值 | 0.593 | 0.534 | 上采样稀疏类，macro 最优 |
+| Mixup + 阈值 | 0.603 | 0.533 | micro 冠军 |
+| No Weights（baseline） | 0.580 | 0.430 | 原始 BCE |
+
+> Focal Loss 让 `grief`（96条正例）F1 从 0.00 提升到 0.545。逐类阈值调优对所有方法零成本 +2~+5 macro 点。详见 `emotion_project/README.md`。
 
 ---
 
